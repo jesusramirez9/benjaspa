@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Benya Spa — Estética, Belleza y Salud</title>
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#fbf4f1;color:#4a2b25;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#a24f59;text-decoration:none}
+a:hover{color:#7d3741}
+*{box-sizing:border-box}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#fbf4f1">
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(251,244,241,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #ecd9d3">
+  <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <a href="#inicio" style="display:flex;flex-direction:column;line-height:1;color:#4a2b25">
+      <span style="font-family:'Jost',sans-serif;font-weight:400;letter-spacing:0.28em;font-size:20px">BENYA SPA</span>
+      <span style="font-size:10px;letter-spacing:0.22em;color:#a24f59;margin-top:5px;text-transform:uppercase">Estética, belleza y salud</span>
+    </a>
+    <nav style="display:flex;gap:22px;flex-wrap:wrap;font-size:14px;letter-spacing:0.02em">
+      <a href="#packs" style="color:#4a2b25">Packs reductores</a>
+      <a href="#test" style="color:#4a2b25">¿Cuál es para mí?</a>
+      <a href="#facial" style="color:#4a2b25">Facial</a>
+      <a href="#makeup" style="color:#4a2b25">Maquillaje</a>
+      <a href="#club" style="color:#4a2b25">Club Benya</a>
+    </nav>
+    <a href="Benya Spa Portal.dc.html" style="font-size:14px;color:#a24f59;font-weight:500;white-space:nowrap">Mi cuenta</a>
+    <a href="#reserva" style="background:#a24f59;color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:0.03em;white-space:nowrap" style-hover="background:#7d3741;color:#fff">Agenda tu cita</a>
+  </div>
+</header>
+
+<section id="inicio" style="max-width:1200px;margin:0 auto;padding:72px 24px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:26px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Centro de estética corporal y facial</span>
+    <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,6vw,76px);line-height:1.02;color:#3e231e;text-wrap:balance">Moldea tu cuerpo y <em style="color:#a24f59">siéntete increíble</em></h1>
+    <p style="margin:0;font-size:18px;line-height:1.65;color:#6e4c45;max-width:480px;font-weight:300;text-wrap:pretty">Tratamientos reductores con tecnología, faciales profundos y maquillaje profesional en un solo lugar. Resultados visibles, atención personalizada.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#packs" style="background:#a24f59;color:#fff;padding:15px 28px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap" style-hover="background:#7d3741;color:#fff">Ver tratamientos</a>
+      <a href="{{ ct.wa1Link }}" target="_blank" style="border:1px solid #a24f59;color:#a24f59;padding:15px 28px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap" style-hover="background:#f3e1dc">Escríbenos al WhatsApp</a>
+    </div>
+    <div style="display:flex;gap:36px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #ecd9d3">
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#a24f59;line-height:1">S/ {{ pr.packsFrom }}</span><span style="font-size:13px;color:#7d5c55">Packs reductores desde</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#a24f59;line-height:1">50 min</span><span style="font-size:13px;color:#7d5c55">Por sesión liporeductora</span></div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <div style="border-radius:280px 280px 24px 24px;overflow:hidden;aspect-ratio:4/5;background:#f0dcd6;box-shadow:0 30px 60px -30px rgba(122,55,65,0.35)">
+      <img src="{{ im.hero }}" alt="Tratamiento liporeductor" style="width:100%;height:100%;object-fit:cover;object-position:35% 50%;display:block">
+    </div>
+    <div style="position:absolute;left:-14px;bottom:36px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 14px 40px -16px rgba(122,55,65,0.35);display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f">Tecnología</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#3e231e">que moldea tu silueta</span>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f3e3de">
+  <div style="max-width:1200px;margin:0 auto;padding:30px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#3e231e">Reduce medidas</span><span style="font-size:13px;color:#7d5c55">Grasa localizada</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#3e231e">Mejora la firmeza</span><span style="font-size:13px;color:#7d5c55">Y la textura de la piel</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#3e231e">Activa la circulación</span><span style="font-size:13px;color:#7d5c55">Atenúa la celulitis</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#3e231e">Bienestar</span><span style="font-size:13px;color:#7d5c55">Y relajación</span></div>
+  </div>
+</section>
+
+<section id="corporal" style="max-width:1200px;margin:0 auto;padding:96px 24px 40px">
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px;max-width:640px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Tratamientos corporales</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Programas de 10 sesiones</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:28px">
+    <article style="background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);border:1px solid #f0e0db">
+      <div style="background:#f0dcd6;min-height:100%"><img src="{{ im.carboxi }}" alt="Carboxiterapia corporal" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div style="padding:32px 28px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;line-height:1.05;color:#3e231e">Carboxiterapia</h3>
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#a24f59">Corporal completa</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#b0894f;font-weight:500">Incluye zonas</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="background:#f7ebe7;color:#6e3a3f;padding:6px 12px;border-radius:999px;font-size:13px">Abdomen y cintura</span>
+            <span style="background:#f7ebe7;color:#6e3a3f;padding:6px 12px;border-radius:999px;font-size:13px">Espalda alta y baja</span>
+            <span style="background:#f7ebe7;color:#6e3a3f;padding:6px 12px;border-radius:999px;font-size:13px">Piernas</span>
+            <span style="background:#f7ebe7;color:#6e3a3f;padding:6px 12px;border-radius:999px;font-size:13px">Caderas</span>
+            <span style="background:#f7ebe7;color:#6e3a3f;padding:6px 12px;border-radius:999px;font-size:13px">Brazos</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#6e4c45">Reduce la grasa localizada, atenúa la celulitis y mejora la firmeza y textura de la piel.</p>
+        <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid #f0e0db">
+          <div style="display:flex;flex-direction:column"><span style="font-size:13px;color:#7d5c55">10 sesiones</span><span style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#a24f59;line-height:1;font-weight:600">S/ {{ pr.carboxi }}</span></div>
+          <a href="{{ ct.wa1Link }}?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Carboxiterapia%20corporal" target="_blank" style="font-size:14px;font-weight:500;color:#a24f59;border-bottom:1px solid #a24f59;padding-bottom:2px">Reservar</a>
+        </div>
+      </div>
+    </article>
+
+    <article style="background:#3e231e;color:#f6e9e4;border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="aspect-ratio:16/7;background:#5a3630"><img src="{{ im.lipo }}" alt="Liporeductor intensivo" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div style="padding:30px 30px 32px;display:flex;flex-direction:column;gap:18px;flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;line-height:1.05;color:#fff">Liporeductor Intensivo</h3>
+          <span style="border:1px solid #c9a46a;color:#e3c48f;padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:0.05em">Abdomen · cintura · 50 min</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px;font-size:14px;color:#ead6d0">
+          <span>10 sesiones de Carboxiterapia</span>
+          <span>10 sesiones de Gel criogénico</span>
+          <span>10 sesiones de Drenaje linfático</span>
+          <span>10 sesiones de Gimnasia pasiva</span>
+          <span>10 sesiones de Lipocream</span>
+          <span>10 sesiones de Infrarrojo Láser</span>
+          <span>10 sesiones de Lipohidrolipoclasia</span>
+          <span>02 sesiones de LipoLáser</span>
+        </div>
+        <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.14)">
+          <div style="display:flex;flex-direction:column"><span style="font-size:13px;color:#cbb2ab">10 sesiones</span><span style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#e3c48f;line-height:1;font-weight:600">S/ {{ pr.lipo }}</span></div>
+          <a href="{{ ct.wa1Link }}?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Liporeductor%20Intensivo" target="_blank" style="background:#e3c48f;color:#3e231e;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500" style-hover="background:#f0d7aa;color:#3e231e">Reservar</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="packs" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:620px">
+      <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Packs reductores</span>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Elige la zona que quieres <em style="color:#a24f59">moldear</em></h2>
+    </div>
+    <p style="margin:0;max-width:360px;font-size:15px;line-height:1.6;color:#6e4c45">Lipoláser, ultracavitación y vacunterapia combinados según cada zona.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px">
+    <sc-for list="{{ packs }}" as="p" hint-placeholder-count="4">
+      <article style="background:#fff;border:1px solid #f0e0db;border-radius:24px;overflow:hidden;display:flex;flex-direction:column" style-hover="box-shadow:0 24px 48px -28px rgba(122,55,65,0.4)">
+        <div style="position:relative;aspect-ratio:3/2;background:#f0dcd6">
+          <img src="{{ p.img }}" alt="{{ p.title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+          <span style="position:absolute;top:14px;left:14px;background:#a24f59;color:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center">{{ p.num }}</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#a24f59">Pack Reductor</span>
+            <h3 style="margin:0;font-size:18px;font-weight:500;line-height:1.3;color:#3e231e">{{ p.title }}</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#6e4c45">
+            <span>Zonas: {{ p.zones }}</span>
+            <span>Con {{ p.tech }}</span>
+          </div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #f0e0db">
+            <span style="background:#f7ebe7;color:#6e3a3f;padding:6px 12px;border-radius:999px;font-size:13px">{{ p.sessions }} sesiones</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#a24f59;font-weight:600;line-height:1">S/ {{ p.price }}</span>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section id="test" style="padding:80px 24px 40px">
+  <div style="max-width:1200px;margin:0 auto;background:#fff;border:1px solid #f0e0db;border-radius:36px;padding:56px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Test rápido</span>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4.2vw,50px);line-height:1.05;color:#3e231e">¿Qué tratamiento es <em style="color:#a24f59">para mí?</em></h2>
+      <p style="margin:0;font-size:15px;color:#6e4c45;line-height:1.6">Elige lo que más quieres mejorar y te recomendamos el programa ideal.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ quizOptions }}" as="q" hint-placeholder-count="7">
+          <button onClick="{{ q.pick }}" style="font-family:'Jost',sans-serif;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer;border:1px solid {{ q.border }};background:{{ q.bg }};color:{{ q.color }}">{{ q.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#fbf4f1;border-radius:26px;padding:34px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:280px">
+      <sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Te recomendamos</span>
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;line-height:1.05;color:#3e231e">{{ quizResult.name }}</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#6e4c45">{{ quizResult.why }}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #ecd9d3">
+          <div style="display:flex;flex-direction:column"><span style="font-size:13px;color:#7d5c55">{{ quizResult.detail }}</span><span style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#a24f59;font-weight:600;line-height:1">{{ quizResult.price }}</span></div>
+          <a href="#reserva" onClick="{{ bookFromQuiz }}" style="background:#a24f59;color:#fff;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap" style-hover="background:#7d3741;color:#fff">Reservar este tratamiento</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noQuiz }}" hint-placeholder-val="{{ true }}">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#a07a72;text-align:center">Elige una opción para ver tu recomendación</span>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<section id="resultados" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px">
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:640px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Resultados reales</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Antes y después</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;aspect-ratio:4/3;min-width:0">
+        <image-slot style="min-width:0;height:100%" id="ad-1a" shape="rounded" radius="18" placeholder="Foto ANTES"></image-slot>
+        <image-slot style="min-width:0;height:100%" id="ad-1b" shape="rounded" radius="18" placeholder="Foto DESPUÉS"></image-slot>
+      </div>
+      <span style="font-size:14px;color:#6e4c45"><strong style="font-weight:500;color:#3e231e">Liporeductor Intensivo</strong> · 10 sesiones</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;aspect-ratio:4/3;min-width:0">
+        <image-slot style="min-width:0;height:100%" id="ad-2a" shape="rounded" radius="18" placeholder="Foto ANTES"></image-slot>
+        <image-slot style="min-width:0;height:100%" id="ad-2b" shape="rounded" radius="18" placeholder="Foto DESPUÉS"></image-slot>
+      </div>
+      <span style="font-size:14px;color:#6e4c45"><strong style="font-weight:500;color:#3e231e">Carboxiterapia corporal</strong> · 10 sesiones</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;aspect-ratio:4/3;min-width:0">
+        <image-slot style="min-width:0;height:100%" id="ad-3a" shape="rounded" radius="18" placeholder="Foto ANTES"></image-slot>
+        <image-slot style="min-width:0;height:100%" id="ad-3b" shape="rounded" radius="18" placeholder="Foto DESPUÉS"></image-slot>
+      </div>
+      <span style="font-size:14px;color:#6e4c45"><strong style="font-weight:500;color:#3e231e">Facial Glow</strong> · 1 sesión</span>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ showNavidad }}" hint-placeholder-val="{{ true }}">
+<section id="facial" style="padding:80px 24px 40px">
+  <div style="max-width:1200px;margin:0 auto;background:linear-gradient(135deg,#f6e4dc,#f1d6cf);border-radius:36px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div style="padding:56px 48px;display:flex;flex-direction:column;gap:22px">
+      <span style="align-self:flex-start;background:#a24f59;color:#fff;padding:7px 16px;border-radius:999px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase">Especial Navidad</span>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1;color:#3e231e">Facial <em style="color:#b0894f;font-weight:600">Glow</em> Navideño</h2>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:#6e4c45;max-width:460px;font-weight:300">Limpieza facial profunda para renovar, hidratar y darle a tu piel un glow radiante en estas fiestas.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;font-size:14px;color:#5a3a34">
+        <span>Leche limpiadora</span><span>Exfoliación facial</span>
+        <span>Punta de diamante</span><span>Vaporizador</span>
+        <span>Paleta ultrasónica</span><span>Extracción de impurezas</span>
+        <span>Alta frecuencia*</span><span>Mascarilla de colágeno</span>
+        <span>Máscara LED</span><span>Sérum de vitaminas</span>
+        <span>Hidratación facial</span><span>Protector solar</span>
+      </div>
+      <span style="font-size:12px;color:#8a6a63">*Según evaluación</span>
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:8px">
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:56px;color:#a24f59;font-weight:600;line-height:1">S/ {{ pr.facial }}</span>
+          <span style="font-size:15px;color:#8a6a63;text-decoration:line-through">S/ {{ pr.facialReg }}</span>
+        </div>
+        <a href="{{ ct.wa1Link }}?text=Hola%2C%20quiero%20agendar%20el%20Facial%20Glow%20Navide%C3%B1o" target="_blank" style="background:#a24f59;color:#fff;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500" style-hover="background:#7d3741;color:#fff">Agenda con anticipación</a>
+      </div>
+    </div>
+    <div style="min-height:420px;background:#ead0c8"><img src="{{ im.facial }}" alt="Facial Glow" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block"></div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showMakeup }}" hint-placeholder-val="{{ true }}">
+<section id="makeup" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:center">
+  <div style="border-radius:24px 24px 240px 240px;overflow:hidden;aspect-ratio:4/5;background:#f0dcd6;max-width:480px;width:100%;justify-self:center">
+    <img src="{{ im.makeup }}" alt="Maquillaje de promoción" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Studio Makeup · Teresa Balvin</span>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Pack Promoción: <em style="color:#a24f59">brilla en tu noche</em></h2>
+    </div>
+    <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:24px 26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#b0894f;font-weight:500">Opción 1</span>
+        <h3 style="margin:0;font-size:20px;font-weight:500;color:#3e231e">Maquillaje de Promoción</h3>
+        <span style="font-size:14px;color:#6e4c45;line-height:1.6">Maquillaje profesional · Pestañas postizas · Preparación de piel</span>
+      </div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:42px;color:#a24f59;font-weight:600;line-height:1;align-self:center">S/ {{ pr.makeup1 }}</span>
+    </div>
+    <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:24px 26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#b0894f;font-weight:500">Opción 2</span>
+        <h3 style="margin:0;font-size:20px;font-weight:500;color:#3e231e">Maquillaje + Peinado Básico</h3>
+        <span style="font-size:14px;color:#6e4c45;line-height:1.6">Maquillaje profesional · Pestañas postizas · Peinado básico (recogido o semirecogido)</span>
+      </div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:42px;color:#a24f59;font-weight:600;line-height:1;align-self:center">S/ {{ pr.makeup2 }}</span>
+    </div>
+    <a href="{{ ct.wa1Link }}?text=Hola%2C%20quiero%20reservar%20el%20Pack%20Promoci%C3%B3n%20de%20maquillaje" target="_blank" style="align-self:flex-start;border:1px solid #a24f59;color:#a24f59;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500" style-hover="background:#f3e1dc">Reservar mi maquillaje</a>
+  </div>
+</section>
+</sc-if>
+
+<section id="club" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px">
+  <div style="background:#3e231e;color:#f6e9e4;border-radius:32px;padding:48px 44px;display:flex;flex-direction:column;gap:22px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#e3c48f;font-weight:500">Club Benya</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4vw,48px);line-height:1.05;color:#fff">Mientras más vuelves, <em style="color:#e3c48f">más ganas</em></h2>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#ead6d0">Cada sesión suma un sello en tu tarjeta. Al completar 9, tu 10.ª sesión es de regalo.</p>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:400px">
+      <sc-for list="{{ stamps }}" as="s" hint-placeholder-count="10">
+        <div style="aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid {{ s.border }};background:{{ s.bg }};color:{{ s.color }}">{{ s.label }}</div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#ead6d0;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14)">
+      <span><strong style="color:#fff;font-weight:500">Renueva tu paquete</strong> antes de 30 días y recibe un descuento especial.</span>
+      <span><strong style="color:#fff;font-weight:500">Refiere a una amiga</strong> y ambas reciben una sesión extra.</span>
+      <span><strong style="color:#fff;font-weight:500">En tu cumpleaños</strong> te espera una sorpresa.</span>
+    </div>
+  </div>
+  <div id="regalo" style="background:#f3e3de;border-radius:32px;padding:48px 44px;display:flex;flex-direction:column;gap:22px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Gift card</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4vw,48px);line-height:1.05;color:#3e231e">Regala un momento <em style="color:#a24f59">para ella</em></h2>
+    <div style="aspect-ratio:1.7;max-width:380px;width:100%;border-radius:20px;background:linear-gradient(135deg,#b4626a,#7d3741);color:#fff;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -24px rgba(122,55,65,0.6)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="letter-spacing:0.28em;font-size:15px">BENYA SPA</span><span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#f3d9b0">Gift card</span></div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;line-height:1;color:#f3d9b0">{{ giftLabel }}</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <sc-for list="{{ giftOptions }}" as="g" hint-placeholder-count="4">
+        <button onClick="{{ g.pick }}" style="font-family:'Jost',sans-serif;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;border:1px solid #a24f59;background:{{ g.bg }};color:{{ g.color }}">{{ g.label }}</button>
+      </sc-for>
+    </div>
+    <a href="{{ giftLink }}" target="_blank" style="align-self:flex-start;background:#a24f59;color:#fff;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:500" style-hover="background:#7d3741;color:#fff">Regalar por WhatsApp</a>
+  </div>
+</section>
+
+<section id="testimonios" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px">
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Testimonios</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Lo que dicen nuestras clientas</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px">
+    <figure style="margin:0;background:#fff;border:1px solid #f0e0db;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:18px">
+      <span style="color:#c49a5c;letter-spacing:0.2em">★★★★★</span>
+      <blockquote style="margin:0;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.35;color:#3e231e;font-style:italic">“[Reseña real de una clienta sobre el Liporeductor Intensivo]”</blockquote>
+      <figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px"><image-slot id="t-1" shape="circle" placeholder="Foto" style="width:44px;height:44px"></image-slot><span style="display:flex;flex-direction:column;font-size:13px;color:#7d5c55"><span style="font-size:15px;color:#3e231e;font-weight:500">Nombre de clienta</span>Liporeductor Intensivo</span></figcaption>
+    </figure>
+    <figure style="margin:0;background:#fff;border:1px solid #f0e0db;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:18px">
+      <span style="color:#c49a5c;letter-spacing:0.2em">★★★★★</span>
+      <blockquote style="margin:0;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.35;color:#3e231e;font-style:italic">“[Reseña real de una clienta sobre un Pack Reductor]”</blockquote>
+      <figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px"><image-slot id="t-2" shape="circle" placeholder="Foto" style="width:44px;height:44px"></image-slot><span style="display:flex;flex-direction:column;font-size:13px;color:#7d5c55"><span style="font-size:15px;color:#3e231e;font-weight:500">Nombre de clienta</span>Pack Reductor</span></figcaption>
+    </figure>
+    <figure style="margin:0;background:#fff;border:1px solid #f0e0db;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:18px">
+      <span style="color:#c49a5c;letter-spacing:0.2em">★★★★★</span>
+      <blockquote style="margin:0;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.35;color:#3e231e;font-style:italic">“[Reseña real de una clienta sobre el maquillaje o facial]”</blockquote>
+      <figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px"><image-slot id="t-3" shape="circle" placeholder="Foto" style="width:44px;height:44px"></image-slot><span style="display:flex;flex-direction:column;font-size:13px;color:#7d5c55"><span style="font-size:15px;color:#3e231e;font-weight:500">Nombre de clienta</span>Studio Makeup</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="reserva" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Reserva en línea</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Separa tu cita en <em style="color:#a24f59">1 minuto</em></h2>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#6e4c45;max-width:420px">Elige tu tratamiento, fecha y hora. Te enviamos la solicitud por WhatsApp y te confirmamos la disponibilidad.</p>
+  </div>
+  <div style="background:#fff;border:1px solid #f0e0db;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Tratamiento
+      <select value="{{ bService }}" onChange="{{ onService }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+        <sc-for list="{{ services }}" as="sv" hint-placeholder-count="9"><option value="{{ sv }}">{{ sv }}</option></sc-for>
+      </select>
+    </label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Fecha
+        <input type="date" value="{{ bDate }}" onChange="{{ onDate }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Hora
+        <select value="{{ bTime }}" onChange="{{ onTime }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+          <sc-for list="{{ times }}" as="t" hint-placeholder-count="10"><option value="{{ t }}">{{ t }}</option></sc-for>
+        </select>
+      </label>
+    </div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Tu nombre
+      <input type="text" placeholder="Nombre y apellido" value="{{ bName }}" onChange="{{ onName }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+    </label>
+    <a href="{{ bookLink }}" target="_blank" style="margin-top:6px;text-align:center;background:#a24f59;color:#fff;padding:15px 24px;border-radius:999px;font-size:15px;font-weight:500" style-hover="background:#7d3741;color:#fff">Enviar solicitud por WhatsApp</a>
+  </div>
+</section>
+
+<section id="faq" style="max-width:900px;margin:0 auto;padding:80px 24px 40px">
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Preguntas frecuentes</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">Antes de tu primera cita</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid #ecd9d3">
+    <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+      <div style="border-bottom:1px solid #ecd9d3">
+        <button onClick="{{ f.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;background:none;border:none;cursor:pointer;text-align:left;font-family:'Jost',sans-serif;font-size:17px;font-weight:500;color:#3e231e">{{ f.q }}<span style="font-size:22px;color:#a24f59;font-weight:300">{{ f.sign }}</span></button>
+        <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0 0 22px;font-size:15px;line-height:1.65;color:#6e4c45;max-width:720px">{{ f.a }}</p>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="ubicacion" style="max-width:1200px;margin:0 auto;padding:80px 24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px">
+  <sc-if value="{{ ct.hasMap }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:340px;border-radius:28px;overflow:hidden;background:#f0dcd6;position:relative"><iframe src="{{ ct.mapSrc }}" title="Mapa Benya Spa" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+  </sc-if>
+  <sc-if value="{{ ct.noMap }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:320px;border-radius:28px;overflow:hidden;background:repeating-linear-gradient(45deg,#f3e3de 0 12px,#f8ece8 12px 24px);display:flex;align-items:center;justify-content:center">
+      <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#8a6a63;background:#fbf4f1;padding:8px 12px;border-radius:8px">mapa — se muestra al registrar la dirección</span>
+    </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Visítanos</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4vw,48px);line-height:1.05;color:#3e231e">Ubicación y horarios</h2>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">Dirección</span><span style="font-size:17px;color:#3e231e">{{ ct.addressTxt }}</span><sc-if value="{{ ct.hasRef }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#7d5c55">{{ ct.reference }}</span></sc-if></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 28px;font-size:15px;color:#3e231e">
+      <span style="color:#7d5c55">Lunes a viernes</span><span>{{ ct.hoursWeekTxt }}</span>
+      <span style="color:#7d5c55">Sábado</span><span>{{ ct.hoursSatTxt }}</span>
+      <span style="color:#7d5c55">Domingo</span><span>{{ ct.hoursSunTxt }}</span>
+    </div>
+  </div>
+</section>
+
+<section id="consulta" style="max-width:1200px;margin:0 auto;padding:80px 24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Formulario de contacto</span>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,54px);line-height:1.05;color:#3e231e">¿Tienes alguna <em style="color:#a24f59">consulta</em>?</h2>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#6e4c45;max-width:420px">Cuéntanos qué necesitas y te responderemos por WhatsApp o correo lo antes posible.</p>
+  </div>
+  <div style="background:#fff;border:1px solid #f0e0db;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px">
+    <sc-if value="{{ kNotSent }}" hint-placeholder-val="{{ true }}">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Nombre
+        <input type="text" value="{{ kName }}" onChange="{{ onKName }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+      </label>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">WhatsApp
+          <input type="tel" value="{{ kPhone }}" onChange="{{ onKPhone }}" placeholder="9XX XXX XXX" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Correo (opcional)
+          <input type="email" value="{{ kEmail }}" onChange="{{ onKEmail }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0">
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Servicio de interés
+        <select value="{{ kService }}" onChange="{{ onKService }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+          <sc-for list="{{ contactServices }}" as="sv" hint-placeholder-count="10"><option value="{{ sv }}">{{ sv }}</option></sc-for>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Mensaje
+        <textarea rows="4" value="{{ kMsg }}" onChange="{{ onKMsg }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;resize:vertical"></textarea>
+      </label>
+      <sc-if value="{{ kHasErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#a8323f;background:#fbe4e4;padding:10px 14px;border-radius:10px">{{ kErr }}</span></sc-if>
+      <button onClick="{{ sendContact }}" style="font-family:'Jost',sans-serif;margin-top:4px;background:#a24f59;color:#fff;border:none;padding:15px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">Enviar consulta</button>
+    </sc-if>
+    <sc-if value="{{ kSent }}" hint-placeholder-val="{{ false }}">
+      <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Consulta enviada</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.1;color:#3e231e">Gracias, {{ kFirst }}. Te responderemos muy pronto.</span>
+      <button onClick="{{ resetContact }}" style="align-self:flex-start;font-family:'Jost',sans-serif;font-size:14px;font-weight:500;color:#a24f59;background:none;border:none;border-bottom:1px solid #a24f59;padding:0 0 2px;cursor:pointer">Enviar otra consulta</button>
+    </sc-if>
+  </div>
+</section>
+
+<section id="contacto" style="padding:80px 24px 0">
+  <div style="max-width:1200px;margin:0 auto;background:#a24f59;color:#fff;border-radius:36px;padding:64px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#f3d9b0;font-weight:500">#BenyaSpaPiensaEnTi</span>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,4.5vw,56px);line-height:1.05;color:#fff">Agenda tu cita hoy</h2>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#f7e3e0;max-width:420px;font-weight:300">Escríbenos por WhatsApp o llámanos y te ayudamos a elegir el tratamiento ideal para ti.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <a href="{{ ct.wa1Link }}" target="_blank" style="background:#fff;color:#7d3741;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px" style-hover="background:#fbeeea;color:#7d3741">
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">WhatsApp</span><span style="font-size:22px;font-weight:500">{{ ct.wa1Txt }}</span></span>
+        <span style="font-size:20px">→</span>
+      </a>
+      <a href="{{ ct.wa2Link }}" target="_blank" style="background:#fff;color:#7d3741;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px" style-hover="background:#fbeeea;color:#7d3741">
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">WhatsApp</span><span style="font-size:22px;font-weight:500">{{ ct.wa2Txt }}</span></span>
+        <span style="font-size:20px">→</span>
+      </a>
+      <a href="{{ ct.telLink }}" style="border:1px solid rgba(255,255,255,0.5);color:#fff;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px" style-hover="background:rgba(255,255,255,0.08);color:#fff">
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#f3d9b0">Teléfono</span><span style="font-size:22px;font-weight:500">{{ ct.phoneTxt }}</span></span>
+        <span style="font-size:20px">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer style="max-width:1200px;margin:0 auto;padding:48px 24px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:#8a6a63">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <span style="letter-spacing:0.28em;font-size:16px;color:#4a2b25">BENYA SPA</span>
+    <span>Estética, belleza y salud</span>
+  </div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap">
+    <a href="#" style="color:#8a6a63">Facebook</a>
+    <a href="#" style="color:#8a6a63">Instagram</a>
+    <span>© 2026 Benya Spa</span>
+  </div>
+</footer>
+
+<a href="{{ ct.wa1Link }}" target="_blank" style="position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;background:#25a35a;color:#fff;padding:14px 20px;border-radius:999px;font-size:15px;font-weight:500;box-shadow:0 14px 30px -10px rgba(0,0,0,0.35)" style-hover="background:#1e8a4b;color:#fff"><span style="width:9px;height:9px;border-radius:50%;background:#bff2d2"></span>WhatsApp</a>
+
+<sc-if value="{{ popupOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePopup }}" style="position:fixed;inset:0;z-index:40;background:rgba(62,35,30,0.45);display:flex;align-items:center;justify-content:center;padding:20px">
+    <div onClick="{{ stop }}" style="background:#fbf4f1;border-radius:28px;max-width:440px;width:100%;padding:40px 34px 32px;display:flex;flex-direction:column;gap:16px;position:relative;text-align:center">
+      <button onClick="{{ closePopup }}" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;color:#8a6a63;cursor:pointer;padding:6px">×</button>
+      <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#b0894f;font-weight:500">Bienvenida a Benya Spa</span>
+      <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.05;color:#3e231e"><em style="color:#a24f59">10% de descuento</em> en tu primera cita</h3>
+      <sc-if value="{{ couponNotSent }}" hint-placeholder-val="{{ true }}">
+        <p style="margin:0;font-size:15px;color:#6e4c45;line-height:1.55">Déjanos tu nombre y WhatsApp y recibe tu cupón al instante.</p>
+        <input type="text" placeholder="Tu nombre" value="{{ cName }}" onChange="{{ onCName }}" style="font-family:'Jost',sans-serif;font-size:15px;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff;color:#3e231e">
+        <input type="tel" placeholder="Tu número de WhatsApp" value="{{ cPhone }}" onChange="{{ onCPhone }}" style="font-family:'Jost',sans-serif;font-size:15px;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff;color:#3e231e">
+        <button onClick="{{ sendCoupon }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:15px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer">Quiero mi cupón</button>
+      </sc-if>
+      <sc-if value="{{ couponSent }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;font-size:15px;color:#6e4c45">Tu código de bienvenida es</p>
+        <span style="font-family:ui-monospace,Menlo,monospace;font-size:28px;letter-spacing:0.15em;color:#a24f59;border:1px dashed #a24f59;border-radius:14px;padding:14px">BENYA10</span>
+        <a href="{{ couponLink }}" target="_blank" style="background:#a24f59;color:#fff;padding:15px;border-radius:999px;font-size:15px;font-weight:500" style-hover="background:#7d3741;color:#fff">Usarlo ahora por WhatsApp</a>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showNavidad&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Secciones&quot;},&quot;showMakeup&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Secciones&quot;},&quot;showCoupon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Secciones&quot;}}">
+let WA = 'https://wa.me/51949836018?text=';
+const DEF_CONTACT = { wa1: '949836018', wa2: '938803801', phone: '3139738', address: '', reference: '', hoursWeek: '', hoursSat: '', hoursSun: '' };
+const grp = n => { const d = String(n || '').replace(/\D/g, ''); return d.length === 9 ? d.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3') : d.length === 7 ? d.replace(/(\d{3})(\d{4})/, '$1 $2') : String(n || ''); };
+const SERVICES = ['Liporeductor Intensivo (10 sesiones)', 'Carboxiterapia corporal (10 sesiones)', 'Pack Reductor 01 · Abdomen & Cintura', 'Pack Reductor 02 · Abdomen, Cintura & Laterales', 'Pack Reductor 03 · Espalda Total', 'Pack Reductor 04 · Espalda + Brazos', 'Facial Glow', 'Maquillaje de Promoción', 'Maquillaje + Peinado Básico'];
+const SITE_KEY = 'benya_site_v1';
+const DEF_PRICES = { carboxi: 299.9, lipo: 299, pack1: 200, pack2: 300, pack3: 380, pack4: 450, facial: 129, facialReg: 150, makeup1: 200, makeup2: 280 };
+const DEF_IMGS = { hero: 'img/lipo.png', carboxi: 'img/carboxi.png', lipo: 'img/lipo.png', pack1: 'img/pack1.png', pack2: 'img/pack2.png', pack3: 'img/pack3.png', pack4: 'img/pack4.png', facial: 'img/facial.png', makeup: 'img/makeup.png' };
+const loadSite = () => { let s = {}; try { s = JSON.parse(localStorage.getItem(SITE_KEY)) || {}; } catch (e) {} return { prices: { ...DEF_PRICES, ...(s.prices || {}) }, imgs: { ...DEF_IMGS, ...(s.imgs || {}) }, contact: { ...DEF_CONTACT, ...(s.contact || {}) } }; };
+const fmt = n => Number(n) % 1 ? Number(n).toFixed(2) : String(Number(n));
+const QUIZ = [
+  { label: 'Abdomen y cintura', name: 'Liporeductor Intensivo', why: '8 tecnologías combinadas (carboxiterapia, criogel, drenaje, lipoláser y más) enfocadas en abdomen y cintura.', detail: '10 sesiones · 50 min', pk: 'lipo', service: 0 },
+  { label: 'Rollitos laterales', name: 'Pack Reductor 02', why: 'Trabaja abdomen, cintura y laterales con ultracavitación y lipoláser.', detail: '6 sesiones', pk: 'pack2', service: 3 },
+  { label: 'Espalda', name: 'Pack Reductor 03', why: 'Espalda alta y baja con vacunterapia.', detail: '7 sesiones', pk: 'pack3', service: 4 },
+  { label: 'Espalda y brazos', name: 'Pack Reductor 04', why: 'Espalda y brazos con ultracavitación y vacunterapia.', detail: '8 sesiones', pk: 'pack4', service: 5 },
+  { label: 'Celulitis o flacidez', name: 'Carboxiterapia corporal', why: 'Atenúa la celulitis y mejora la firmeza y textura de la piel en abdomen, espalda, piernas, caderas y brazos.', detail: '10 sesiones', pk: 'carboxi', service: 1 },
+  { label: 'Piel del rostro', name: 'Facial Glow', why: 'Limpieza facial profunda para renovar, hidratar y darle a tu piel un glow radiante.', detail: 'Precio promocional', pk: 'facial', service: 6 },
+  { label: 'Un evento especial', name: 'Maquillaje + Peinado', why: 'Maquillaje profesional, pestañas postizas y peinado básico para tu noche.', detail: 'Studio Makeup', pk: 'makeup2', service: 8 }
+];
+const FAQS = [
+  { q: '¿Cuántas sesiones necesito?', a: 'Depende de tu objetivo y de la evaluación inicial. Nuestros packs van de 5 a 10 sesiones y te recomendamos el ideal en tu primera visita.' },
+  { q: '¿Quiénes no pueden realizarse tratamientos reductores?', a: 'No se recomiendan durante el embarazo o lactancia, ni en personas con marcapasos, enfermedades cardíacas, cáncer, problemas de coagulación o infecciones en la zona. Siempre hacemos una evaluación previa.' },
+  { q: '¿Los tratamientos duelen?', a: 'La mayoría son cómodos. En carboxiterapia puedes sentir una leve presión o calor que desaparece en minutos.' },
+  { q: '¿Qué cuidados debo tener después?', a: 'Toma al menos 2 litros de agua al día, mantén una alimentación balanceada, evita el alcohol y el exceso de sal, y realiza actividad física para potenciar tus resultados.' },
+  { q: '¿Cada cuánto son las sesiones?', a: 'Armamos tu calendario en la evaluación, según el tratamiento y tu disponibilidad.' },
+  { q: '¿Cómo separo mi cita?', a: 'Usa el formulario de reserva o escríbenos al WhatsApp 949 836 018 / 938 803 801. También puedes llamar al 313 9738.' }
+];
+const GIFTS = ['S/ 100', 'S/ 200', 'S/ 300', 'Facial Glow'];
+class Component extends DCLogic {
+  state = { site: loadSite(), kName: '', kPhone: '', kEmail: '', kService: '', kMsg: '', kSent: false, kErr: '', quiz: -1, bService: SERVICES[0], bDate: '', bTime: '10:00', bName: '', faqOpen: 0, gift: 1, popupOpen: false, cName: '', cPhone: '', couponSent: false };
+  componentDidMount() {
+    this.onStore = e => { if (e.key === SITE_KEY) this.setState({ site: loadSite() }); };
+    window.addEventListener('storage', this.onStore);
+    if ((this.props.showCoupon ?? true) && !localStorage.getItem('benya_coupon_closed')) {
+      this.timer = setTimeout(() => this.setState({ popupOpen: true }), 6000);
+    }
+  }
+  componentWillUnmount() { clearTimeout(this.timer); window.removeEventListener('storage', this.onStore); }
+  sendContact() {
+    const s = this.state;
+    if (!s.kName.trim() || !(s.kPhone.trim() || s.kEmail.trim()) || !s.kMsg.trim()) return this.setState({ kErr: 'Completa tu nombre, un WhatsApp o correo y tu mensaje.' });
+    let raw = {}; try { raw = JSON.parse(localStorage.getItem(SITE_KEY)) || {}; } catch (e) {}
+    const now = new Date();
+    const msg = { id: 'm' + now.getTime(), date: now.toISOString().slice(0, 16), name: s.kName.trim(), phone: s.kPhone.replace(/\D/g, '') ? '51' + s.kPhone.replace(/\D/g, '').slice(-9) : '', email: s.kEmail.trim(), service: s.kService || 'Consulta general', text: s.kMsg.trim(), status: 'Nueva' };
+    raw.messages = [msg, ...(raw.messages || [])];
+    localStorage.setItem(SITE_KEY, JSON.stringify(raw));
+    this.setState({ kSent: true, kErr: '' });
+  }
+  renderVals() {
+    const P = this.state.site.prices, im = this.state.site.imgs, C = this.state.site.contact;
+    const dig = x => String(x || '').replace(/\D/g, '');
+    const ct = { ...C, wa1Link: 'https://wa.me/51' + dig(C.wa1), wa2Link: 'https://wa.me/51' + dig(C.wa2), telLink: 'tel:' + dig(C.phone), wa1Txt: grp(C.wa1), wa2Txt: grp(C.wa2), phoneTxt: grp(C.phone),
+      addressTxt: C.address || 'Dirección por confirmar', hasRef: !!C.reference, hasMap: !!C.address, noMap: !C.address,
+      mapSrc: 'https://www.google.com/maps?q=' + encodeURIComponent(C.address + ' ' + (C.reference || '')) + '&output=embed',
+      hoursWeekTxt: C.hoursWeek || 'Por confirmar', hoursSatTxt: C.hoursSat || 'Por confirmar', hoursSunTxt: C.hoursSun || 'Con cita previa' };
+    WA = ct.wa1Link + '?text=';
+    const pr = { ...Object.fromEntries(Object.entries(P).map(([k, v]) => [k, fmt(v)])), packsFrom: fmt(Math.min(P.pack1, P.pack2, P.pack3, P.pack4)) };
+    const s = this.state;
+    const qr = QUIZ[s.quiz];
+    const val = k => e => this.setState({ [k]: e.target.value });
+    const dateTxt = s.bDate ? s.bDate.split('-').reverse().join('/') : 'por definir';
+    const msg = `Hola Benya Spa, quiero reservar una cita.\nTratamiento: ${s.bService}\nFecha: ${dateTxt}\nHora: ${s.bTime}\nNombre: ${s.bName || '-'}`;
+    const closePopup = () => { localStorage.setItem('benya_coupon_closed', '1'); this.setState({ popupOpen: false }); };
+    return {
+      quizOptions: QUIZ.map((q, i) => ({ label: q.label, pick: () => this.setState({ quiz: i }), bg: s.quiz === i ? '#a24f59' : '#fff', color: s.quiz === i ? '#fff' : '#5a3a34', border: s.quiz === i ? '#a24f59' : '#e6d0ca' })),
+      hasQuiz: !!qr, noQuiz: !qr, quizResult: qr ? { ...qr, price: 'S/ ' + pr[qr.pk] } : {},
+      bookFromQuiz: () => qr && this.setState({ bService: SERVICES[qr.service] }),
+      stamps: Array.from({ length: 10 }, (_, i) => i === 9 ? { label: 'Regalo', bg: '#e3c48f', color: '#3e231e', border: '#e3c48f' } : i < 3 ? { label: '✓', bg: 'rgba(227,196,143,0.18)', color: '#e3c48f', border: '#e3c48f' } : { label: i + 1, bg: 'transparent', color: '#cbb2ab', border: 'rgba(255,255,255,0.25)' }),
+      giftOptions: GIFTS.map((g, i) => ({ label: g, pick: () => this.setState({ gift: i }), bg: s.gift === i ? '#a24f59' : 'transparent', color: s.gift === i ? '#fff' : '#a24f59' })),
+      giftLabel: GIFTS[s.gift],
+      giftLink: WA + encodeURIComponent(`Hola Benya Spa, quiero regalar una Gift Card de ${GIFTS[s.gift]}.`),
+      services: SERVICES, times: ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'],
+      bService: s.bService, bDate: s.bDate, bTime: s.bTime, bName: s.bName,
+      onService: val('bService'), onDate: val('bDate'), onTime: val('bTime'), onName: val('bName'),
+      bookLink: WA + encodeURIComponent(msg),
+      faqs: FAQS.map((f, i) => ({ ...f, a: i === FAQS.length - 1 ? `Usa el formulario de reserva o escríbenos al WhatsApp ${ct.wa1Txt}${C.wa2 ? ' / ' + ct.wa2Txt : ''}.${C.phone ? ' También puedes llamar al ' + ct.phoneTxt + '.' : ''}` : f.a, open: s.faqOpen === i, sign: s.faqOpen === i ? '−' : '+', toggle: () => this.setState({ faqOpen: s.faqOpen === i ? -1 : i }) })),
+      popupOpen: s.popupOpen, closePopup, stop: e => e.stopPropagation(),
+      cName: s.cName, cPhone: s.cPhone, onCName: val('cName'), onCPhone: val('cPhone'),
+      couponSent: s.couponSent, couponNotSent: !s.couponSent,
+      sendCoupon: () => { localStorage.setItem('benya_coupon_closed', '1'); this.setState({ couponSent: true }); },
+      couponLink: WA + encodeURIComponent(`Hola Benya Spa, soy ${s.cName || 'nueva clienta'} (${s.cPhone || '-'}). Quiero usar mi cupón BENYA10 en mi primera cita.`),
+      pr, im, ct,
+      contactServices: ['Consulta general', ...SERVICES],
+      kName: this.state.kName, kPhone: this.state.kPhone, kEmail: this.state.kEmail, kService: this.state.kService || 'Consulta general', kMsg: this.state.kMsg,
+      onKName: val('kName'), onKPhone: val('kPhone'), onKEmail: val('kEmail'), onKService: val('kService'), onKMsg: val('kMsg'),
+      kSent: this.state.kSent, kNotSent: !this.state.kSent, kHasErr: !!this.state.kErr, kErr: this.state.kErr, kFirst: this.state.kName.trim().split(' ')[0],
+      sendContact: () => this.sendContact(),
+      resetContact: () => this.setState({ kSent: false, kName: '', kPhone: '', kEmail: '', kService: '', kMsg: '' }),
+      showNavidad: this.props.showNavidad ?? true,
+      showMakeup: this.props.showMakeup ?? true,
+      packs: [
+        { num: '01', img: im.pack1, title: 'Abdomen & Cintura', zones: 'abdomen, cintura', tech: 'Lipoláser', sessions: 5, price: pr.pack1 },
+        { num: '02', img: im.pack2, title: 'Abdomen, Cintura & Laterales', zones: 'abdomen, cintura, laterales', tech: 'Ultracavitación y Lipoláser', sessions: 6, price: pr.pack2 },
+        { num: '03', img: im.pack3, title: 'Espalda Total', zones: 'espalda alta y baja', tech: 'Vacunterapia', sessions: 7, price: pr.pack3 },
+        { num: '04', img: im.pack4, title: 'Espalda + Brazos', zones: 'espalda alta y baja, brazos', tech: 'Ultracavitación y Vacunterapia', sessions: 8, price: pr.pack4 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

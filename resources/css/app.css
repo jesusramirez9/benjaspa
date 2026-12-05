@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../app/Livewire';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+    /* Paleta Benya Spa */
+    --color-benya-cream: #fbf4f1;
+    --color-benya-blush: #f3e3de;
+    --color-benya-blush-2: #f7ebe7;
+    --color-benya-blush-3: #f0dcd6;
+    --color-benya-line: #f0e0db;
+    --color-benya-line-2: #ecd9d3;
+    --color-benya-input: #e6d0ca;
+    --color-benya-rose: #a24f59;
+    --color-benya-rose-dark: #7d3741;
+    --color-benya-rose-light: #b4626a;
+    --color-benya-cocoa: #3e231e;
+    --color-benya-ink: #4a2b25;
+    --color-benya-muted: #6e4c45;
+    --color-benya-muted-2: #7d5c55;
+    --color-benya-muted-3: #8a6a63;
+    --color-benya-gold: #b0894f;
+    --color-benya-gold-light: #e3c48f;
+    --color-benya-gold-pale: #f3d9b0;
+    --color-benya-whatsapp: #25a35a;
+    --color-benya-whatsapp-dark: #1e8a4b;
+    --color-benya-ok-bg: #e7f6ec;
+    --color-benya-ok: #1f6b3f;
+    --color-benya-warn-bg: #fbf0dc;
+    --color-benya-warn: #8a5a12;
+    --color-benya-err-bg: #fbe4e4;
+    --color-benya-err: #a8323f;
+    --color-benya-chip: #6e3a3f;
+    --color-benya-body: #5a3a34;
+    --color-benya-soft: #cbb2ab;
+    --color-benya-on-dark: #ead6d0;
+    --color-benya-on-rose: #f7e3e0;
+
+    --radius-input: 12px;
+    --radius-card: 22px;
+    --radius-block: 32px;
+
+    --shadow-hero: 0 30px 60px -30px rgba(122, 55, 65, 0.35);
+    --shadow-float: 0 14px 40px -16px rgba(122, 55, 65, 0.35);
+    --shadow-pack: 0 24px 48px -28px rgba(122, 55, 65, 0.4);
+    --shadow-gift: 0 24px 40px -24px rgba(122, 55, 65, 0.6);
+    --shadow-fab: 0 14px 30px -10px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-benya-cream font-sans text-benya-ink antialiased;
+    }
+
+    a {
+        @apply text-benya-rose no-underline;
+    }
+
+    a:hover {
+        @apply text-benya-rose-dark;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility placeholder-stripes {
+    background: repeating-linear-gradient(45deg, #f3e3de 0 12px, #f8ece8 12px 24px);
+}
+
+@utility arch-top {
+    border-radius: 280px 280px 24px 24px;
+}
+
+@utility arch-bottom {
+    border-radius: 24px 24px 240px 240px;
+}
+
+@utility text-hero {
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.02;
+}
+
+@utility text-section {
+    font-size: clamp(38px, 4.5vw, 54px);
+    line-height: 1.05;
+}

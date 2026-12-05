@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Mi cuenta — Benya Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf4f1;color:#4a2b25;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#a24f59;text-decoration:none}
+a:hover{color:#7d3741}
+*{box-sizing:border-box}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#fbf4f1">
+
+<sc-if value="{{ isAuth }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">
+  <div style="background:#3e231e;color:#f6e9e4;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+    <div style="display:flex;flex-direction:column;line-height:1">
+      <span style="letter-spacing:0.28em;font-size:20px;color:#fff">BENYA SPA</span>
+      <span style="font-size:10px;letter-spacing:0.22em;color:#e3c48f;margin-top:6px;text-transform:uppercase">Estética, belleza y salud</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px;max-width:460px">
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:56px;line-height:1.02;color:#fff">Tu espacio en <em style="color:#e3c48f">Club Benya</em></h1>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:#ead6d0;font-weight:300">Revisa tus sellos, tus próximas sesiones, tus recibos y cómo avanzan tus medidas.</p>
+      <div style="display:grid;grid-template-columns:repeat(5,40px);gap:10px;padding-top:8px">
+        <div style="width:40px;height:40px;border-radius:50%;border:1px solid #e3c48f;background:rgba(227,196,143,0.18)"></div>
+        <div style="width:40px;height:40px;border-radius:50%;border:1px solid #e3c48f;background:rgba(227,196,143,0.18)"></div>
+        <div style="width:40px;height:40px;border-radius:50%;border:1px solid #e3c48f;background:rgba(227,196,143,0.18)"></div>
+        <div style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.25)"></div>
+        <div style="width:40px;height:40px;border-radius:50%;background:#e3c48f"></div>
+      </div>
+    </div>
+    <span style="font-size:13px;color:#cbb2ab">#BenyaSpaPiensaEnTi</span>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:center;padding:56px 32px">
+    <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;gap:6px;background:#f3e3de;border-radius:999px;padding:5px">
+        <button onClick="{{ tabLogin }}" style="flex:1;font-family:'Jost',sans-serif;font-size:14px;font-weight:500;border:none;border-radius:999px;padding:11px;cursor:pointer;background:{{ loginTabBg }};color:#3e231e">Ingresar</button>
+        <button onClick="{{ tabRegister }}" style="flex:1;font-family:'Jost',sans-serif;font-size:14px;font-weight:500;border:none;border-radius:999px;padding:11px;cursor:pointer;background:{{ regTabBg }};color:#3e231e">Crear cuenta</button>
+      </div>
+
+      <sc-if value="{{ isLoginTab }}" hint-placeholder-val="{{ true }}">
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;color:#3e231e">Bienvenida de nuevo</h2>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Correo
+          <input type="email" value="{{ lEmail }}" onChange="{{ onLEmail }}" placeholder="tucorreo@ejemplo.com" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Contraseña
+          <input type="password" value="{{ lPass }}" onChange="{{ onLPass }}" placeholder="••••••••" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff">
+        </label>
+        <button onClick="{{ doLogin }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:15px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">Ingresar</button>
+      </sc-if>
+
+      <sc-if value="{{ isRegTab }}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;color:#3e231e">Únete a Club Benya</h2>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Nombre y apellido
+          <input type="text" value="{{ rName }}" onChange="{{ onRName }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff">
+        </label>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Correo
+            <input type="email" value="{{ rEmail }}" onChange="{{ onREmail }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff;min-width:0">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">WhatsApp
+            <input type="tel" value="{{ rPhone }}" onChange="{{ onRPhone }}" placeholder="9XX XXX XXX" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff;min-width:0">
+          </label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Contraseña
+          <input type="password" value="{{ rPass }}" onChange="{{ onRPass }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:13px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fff">
+        </label>
+        <button onClick="{{ doRegister }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:15px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">Crear mi cuenta</button>
+        <span style="font-size:13px;color:#7d5c55;text-align:center">Al registrarte recibes el cupón BENYA10 para tu primera cita.</span>
+      </sc-if>
+
+      <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size:14px;color:#a8323f;background:#fbe4e4;padding:10px 14px;border-radius:10px">{{ err }}</span>
+      </sc-if>
+
+      <div style="border-top:1px solid #ecd9d3;padding-top:18px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">Accesos de demostración</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button onClick="{{ demoClient }}" style="font-family:'Jost',sans-serif;font-size:13px;border:1px solid #e6d0ca;background:#fff;color:#5a3a34;border-radius:999px;padding:9px 16px;cursor:pointer">Clienta · maria@correo.com</button>
+          <button onClick="{{ demoStaff }}" style="font-family:'Jost',sans-serif;font-size:13px;border:1px solid #e6d0ca;background:#fff;color:#5a3a34;border-radius:999px;padding:9px 16px;cursor:pointer">Personal del spa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh">
+  <aside style="background:#3e231e;color:#f6e9e4;padding:32px 20px;display:flex;flex-direction:column;gap:32px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;flex-direction:column;line-height:1;padding:0 12px">
+      <span style="letter-spacing:0.28em;font-size:17px;color:#fff">BENYA SPA</span>
+      <span style="font-size:10px;letter-spacing:0.2em;color:#e3c48f;margin-top:6px;text-transform:uppercase">{{ roleLabel }}</span>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+        <button onClick="{{ n.go }}" style="text-align:left;font-family:'Jost',sans-serif;font-size:15px;border:none;border-radius:12px;padding:12px 14px;cursor:pointer;background:{{ n.bg }};color:{{ n.color }}">{{ n.label }}</button>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:0 12px">
+      <span style="font-size:14px;color:#fff">{{ userName }}</span>
+      <button onClick="{{ logout }}" style="align-self:flex-start;font-family:'Jost',sans-serif;font-size:13px;background:none;border:1px solid rgba(255,255,255,0.3);color:#ead6d0;border-radius:999px;padding:8px 16px;cursor:pointer">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main style="padding:44px 48px 80px;max-width:1180px;width:100%">
+
+    <sc-if value="{{ vInicio }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:28px">
+        <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Club Benya</span>
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Hola, {{ firstName }}</h1>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+        <div style="background:#a24f59;color:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#f3d9b0">Próxima sesión</span>
+          <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:38px;line-height:1.05">{{ next.dateLong }}</span>
+            <span style="font-size:15px;color:#f7e3e0">{{ next.time }} · {{ next.service }}</span>
+            <span style="align-self:flex-start;font-size:12px;background:rgba(255,255,255,0.16);padding:5px 12px;border-radius:999px">{{ next.status }}</span>
+          </sc-if>
+          <sc-if value="{{ noNext }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">Aún no tienes sesiones separadas</span>
+          </sc-if>
+          <button onClick="{{ goCitas }}" style="margin-top:auto;align-self:flex-start;font-family:'Jost',sans-serif;background:#fff;color:#7d3741;border:none;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer">Separar sesión</button>
+        </div>
+
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Paquete activo</span>
+          <sc-if value="{{ hasPkg }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.1;color:#3e231e">{{ pkg.name }}</span>
+            <div style="height:10px;border-radius:999px;background:#f3e3de;overflow:hidden"><div style="height:100%;border-radius:999px;background:#a24f59;width:{{ pkg.pct }}"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:#6e4c45"><span>{{ pkg.used }} de {{ pkg.total }} sesiones</span><span style="color:#a24f59;font-weight:500">Te quedan {{ pkg.left }}</span></div>
+            <sc-if value="{{ pkg.renew }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ renewLink }}" target="_blank" style="margin-top:auto;align-self:flex-start;font-size:14px;font-weight:500;border-bottom:1px solid #a24f59;padding-bottom:2px">Renovar mi paquete</a>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ noPkg }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:15px;color:#6e4c45;line-height:1.6">No tienes un paquete activo.</span>
+            <a href="{{ renewLink }}" target="_blank" style="align-self:flex-start;font-size:14px;font-weight:500;border-bottom:1px solid #a24f59;padding-bottom:2px">Ver paquetes</a>
+          </sc-if>
+        </div>
+
+        <div style="background:#3e231e;color:#f6e9e4;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#e3c48f">Mi tarjeta de sellos</span><span style="font-size:14px;color:#ead6d0">{{ stampCount }}/9</span></div>
+          <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px">
+            <sc-for list="{{ stamps }}" as="s" hint-placeholder-count="10">
+              <div style="aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;border:1px solid {{ s.border }};background:{{ s.bg }};color:{{ s.color }}">{{ s.label }}</div>
+            </sc-for>
+          </div>
+          <span style="font-size:14px;color:#ead6d0;line-height:1.5">{{ stampMsg }}</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px">
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Mi progreso desde el inicio</span>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+            <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#a24f59;font-weight:600;line-height:1;white-space:nowrap">{{ st.diff }}</span><span style="font-size:13px;color:#7d5c55">{{ st.label }}</span></div>
+            </sc-for>
+          </div>
+          <button onClick="{{ goProgreso }}" style="align-self:flex-start;font-family:'Jost',sans-serif;font-size:14px;font-weight:500;color:#a24f59;background:none;border:none;border-bottom:1px solid #a24f59;padding:0 0 2px;cursor:pointer">Ver detalle</button>
+        </div>
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+            <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Recordatorios por WhatsApp</span>
+            <button onClick="{{ toggleRem }}" style="width:48px;height:28px;border-radius:999px;border:none;cursor:pointer;padding:3px;display:flex;justify-content:{{ remJustify }};background:{{ remBg }}"><span style="width:22px;height:22px;border-radius:50%;background:#fff;display:block"></span></button>
+          </div>
+          <span style="font-size:14px;color:#6e4c45">{{ remStatus }}</span>
+          <div style="background:#e7f6ec;color:#1f4d33;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:14px;line-height:1.5;max-width:420px">{{ reminderPreview }}</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vCitas }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Mis sesiones</h1>
+      <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start">
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:8px 28px">
+          <sc-for list="{{ appts }}" as="a" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid #f3e6e2">
+              <div style="width:64px;display:flex;flex-direction:column;align-items:center;background:#fbf4f1;border-radius:14px;padding:10px 0"><span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#b0894f">{{ a.mon }}</span><span style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:#3e231e">{{ a.day }}</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:16px;color:#3e231e;font-weight:500">{{ a.service }}</span><span style="font-size:14px;color:#7d5c55">{{ a.weekday }} · {{ a.time }}</span></div>
+              <span style="font-size:12px;padding:5px 12px;border-radius:999px;background:{{ a.badgeBg }};color:{{ a.badgeColor }}">{{ a.status }}</span>
+              <button onClick="{{ a.cancel }}" style="font-family:'Jost',sans-serif;font-size:13px;background:none;border:none;color:#8a6a63;cursor:pointer;text-decoration:underline">Cancelar</button>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noAppts }}" hint-placeholder-val="{{ false }}"><p style="padding:20px 0;margin:0;color:#7d5c55">No tienes sesiones separadas.</p></sc-if>
+        </div>
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#3e231e">Separar nueva sesión</span>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Tratamiento
+            <select value="{{ nService }}" onChange="{{ onNService }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+              <sc-for list="{{ treatOptions }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for>
+            </select>
+          </label>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Fecha
+              <input type="date" min="2026-12-05" value="{{ nDate }}" onChange="{{ onNDate }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:11px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Hora
+              <select value="{{ nTime }}" onChange="{{ onNTime }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+                <sc-for list="{{ times }}" as="t" hint-placeholder-count="10"><option value="{{ t }}">{{ t }}</option></sc-for>
+              </select>
+            </label>
+          </div>
+          <button onClick="{{ addAppt }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:14px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">Separar</button>
+          <span style="font-size:13px;color:#7d5c55;line-height:1.5">El spa confirmará tu sesión y te llegará un recordatorio por WhatsApp un día antes.</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vProgreso }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Mi progreso</h1>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">{{ st.label }}</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:38px;color:#a24f59;font-weight:600;line-height:1;white-space:nowrap">{{ st.diff }}</span>
+            <span style="font-size:14px;color:#7d5c55">{{ st.start }} → {{ st.now }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;margin-top:20px">
+        <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Cintura por sesión (cm)</span>
+        <div style="display:flex;align-items:flex-end;gap:14px;height:200px;margin-top:20px;border-bottom:1px solid #ecd9d3">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="6">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%">
+              <span style="font-size:13px;color:#3e231e;font-weight:500">{{ b.val }}</span>
+              <div style="width:100%;max-width:56px;border-radius:10px 10px 0 0;background:{{ b.bg }};height:{{ b.h }}"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:8px">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><span style="flex:1;text-align:center;font-size:12px;color:#7d5c55">{{ b.label }}</span></sc-for>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:8px 28px;margin-top:20px">
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#b0894f;border-bottom:1px solid #f3e6e2"><span>Fecha</span><span>Cintura</span><span>Abdomen</span><span>Peso</span></div>
+        <sc-for list="{{ measureRows }}" as="m" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0;font-size:15px;color:#3e231e;border-bottom:1px solid #f3e6e2"><span style="color:#7d5c55">{{ m.date }}</span><span>{{ m.cintura }} cm</span><span>{{ m.abdomen }} cm</span><span>{{ m.peso }} kg</span></div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vRecibos }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Mis recibos</h1>
+      <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:8px 28px">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr) minmax(0,2.4fr) minmax(0,0.8fr) minmax(0,1fr) 72px;gap:12px;padding:16px 0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#b0894f;border-bottom:1px solid #f3e6e2"><span>N.º</span><span>Fecha</span><span>Concepto</span><span>Pago</span><span>Monto</span><span></span></div>
+        <sc-for list="{{ receipts }}" as="r" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr) minmax(0,2.4fr) minmax(0,0.8fr) minmax(0,1fr) 72px;gap:12px;padding:16px 0;font-size:15px;color:#3e231e;border-bottom:1px solid #f3e6e2;align-items:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;white-space:nowrap">{{ r.n }}</span><span style="color:#7d5c55">{{ r.dateShort }}</span><span>{{ r.concept }}</span><span style="color:#7d5c55">{{ r.method }}</span><span style="font-weight:500;white-space:nowrap">{{ r.amountTxt }}</span><button onClick="{{ r.open }}" style="font-family:'Jost',sans-serif;font-size:13px;color:#a24f59;background:none;border:1px solid #e6d0ca;border-radius:999px;padding:6px 12px;cursor:pointer">Ver</button></div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vBeneficios }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Beneficios</h1>
+      <div style="background:#a24f59;color:#fff;border-radius:22px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#f3d9b0">Refiere a una amiga</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.1">Ambas reciben una sesión extra</span>
+          <span style="font-size:14px;color:#f7e3e0">Amigas referidas: {{ referrals }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:26px;letter-spacing:0.12em;border:1px dashed #f3d9b0;border-radius:14px;padding:12px 18px">{{ refCode }}</span>
+          <a href="{{ shareLink }}" target="_blank" style="background:#fff;color:#7d3741;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500">Compartir por WhatsApp</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px">
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Mis cupones</span>
+          <sc-for list="{{ coupons }}" as="c" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px dashed #e6d0ca;border-radius:14px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:ui-monospace,Menlo,monospace;font-size:15px;color:#3e231e">{{ c.code }}</span><span style="font-size:13px;color:#7d5c55">{{ c.desc }}</span></div>
+              <span style="font-size:12px;padding:5px 12px;border-radius:999px;background:{{ c.bg }};color:{{ c.color }}">{{ c.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Mis gift cards</span>
+          <sc-for list="{{ gifts }}" as="g" hint-placeholder-count="1">
+            <div style="border-radius:16px;background:linear-gradient(135deg,#b4626a,#7d3741);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="letter-spacing:0.24em;font-size:12px">BENYA SPA</span><span style="font-size:13px;color:#f7e3e0">{{ g.from }} · {{ g.code }}</span></div>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;line-height:1;color:#f3d9b0">{{ g.amount }}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noGifts }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#7d5c55">Aún no tienes gift cards.</span></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vCuidados }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Cuidados después de tu sesión</h1>
+      <p style="margin:0 0 28px;font-size:15px;color:#6e4c45">Sigue estas recomendaciones para potenciar tus resultados.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+        <sc-for list="{{ care }}" as="cr" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid {{ cr.border }};border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#3e231e">{{ cr.t }}</span><sc-if value="{{ cr.mine }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;background:#a24f59;color:#fff;padding:4px 10px;border-radius:999px">Tu tratamiento</span></sc-if></div>
+            <sc-for list="{{ cr.items }}" as="it" hint-placeholder-count="4"><span style="font-size:15px;color:#5a3a34;line-height:1.5;padding-left:14px;border-left:2px solid #e3c48f">{{ it }}</span></sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vAgenda }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Agenda</h1>
+      <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:8px 28px">
+        <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid #f3e6e2;flex-wrap:wrap">
+            <div style="width:64px;display:flex;flex-direction:column;align-items:center;background:#fbf4f1;border-radius:14px;padding:10px 0"><span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#b0894f">{{ a.mon }}</span><span style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:#3e231e">{{ a.day }}</span></div>
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:3px"><span style="font-size:16px;color:#3e231e;font-weight:500">{{ a.client }}</span><span style="font-size:14px;color:#7d5c55">{{ a.time }} · {{ a.service }}</span></div>
+            <span style="font-size:12px;padding:5px 12px;border-radius:999px;background:{{ a.badgeBg }};color:{{ a.badgeColor }}">{{ a.status }}</span>
+            <sc-if value="{{ a.pending }}" hint-placeholder-val="{{ false }}"><button onClick="{{ a.confirm }}" style="font-family:'Jost',sans-serif;font-size:13px;background:#a24f59;color:#fff;border:none;border-radius:999px;padding:8px 16px;cursor:pointer">Confirmar</button></sc-if>
+            <a href="{{ a.remind }}" target="_blank" style="font-size:13px;border:1px solid #25a35a;color:#1e8a4b;border-radius:999px;padding:7px 14px">Enviar recordatorio</a>
+            <button onClick="{{ a.openClient }}" style="font-family:'Jost',sans-serif;font-size:13px;color:#a24f59;background:none;border:none;cursor:pointer;text-decoration:underline">Ver ficha</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vClientas }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Clientas</h1>
+      <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start">
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ clientList }}" as="cl" hint-placeholder-count="3">
+            <button onClick="{{ cl.pick }}" style="text-align:left;font-family:'Jost',sans-serif;border:none;border-radius:14px;padding:12px 14px;cursor:pointer;background:{{ cl.bg }};display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;color:#3e231e;font-weight:500">{{ cl.name }}</span><span style="font-size:12px;color:#7d5c55">{{ cl.sub }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px">
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;color:#3e231e;line-height:1.1">{{ sc.name }}</span><span style="font-size:14px;color:#7d5c55">{{ sc.email }} · {{ sc.phoneTxt }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">Sellos</span><span style="font-family:'Cormorant Garamond',serif;font-size:30px;color:#a24f59;font-weight:600;line-height:1">{{ sc.stamps }}/9</span><span style="font-size:13px;color:#7d5c55">{{ sc.stampNote }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">Paquete</span><span style="font-size:15px;color:#3e231e">{{ sc.pkgTxt }}</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+            <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+              <span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#3e231e">Registrar sesión</span>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Tratamiento
+                <select value="{{ sTreat }}" onChange="{{ onSTreat }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+                  <sc-for list="{{ staffTreatOptions }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for>
+                </select>
+              </label>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Cintura cm<input type="number" step="0.1" value="{{ sCint }}" onChange="{{ onSCint }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:11px 12px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0"></label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Abdomen cm<input type="number" step="0.1" value="{{ sAbd }}" onChange="{{ onSAbd }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:11px 12px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0"></label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Peso kg<input type="number" step="0.1" value="{{ sPeso }}" onChange="{{ onSPeso }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:11px 12px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0"></label>
+              </div>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Monto cobrado S/<input type="number" value="{{ sAmount }}" onChange="{{ onSAmount }}" placeholder="0 si es del paquete" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:11px 12px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;min-width:0"></label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7d5c55">Medio de pago
+                  <select value="{{ sMethod }}" onChange="{{ onSMethod }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+                    <sc-for list="{{ methods }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                </label>
+              </div>
+              <button onClick="{{ registerSession }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:14px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">{{ registerLabel }}</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+                <span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#3e231e">Vender paquete</span>
+                <select value="{{ sPack }}" onChange="{{ onSPack }}" style="font-family:'Jost',sans-serif;font-size:15px;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+                  <sc-for list="{{ packOptions }}" as="p" hint-placeholder-count="6"><option value="{{ p.value }}">{{ p.label }}</option></sc-for>
+                </select>
+                <button onClick="{{ sellPack }}" style="font-family:'Jost',sans-serif;background:#fff;color:#a24f59;border:1px solid #a24f59;padding:12px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer">Asignar paquete y emitir recibo</button>
+              </div>
+              <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:22px 28px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#b0894f">Últimos recibos</span>
+                <sc-for list="{{ scReceipts }}" as="r" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#3e231e;padding:6px 0;border-bottom:1px solid #f3e6e2"><span>{{ r.dateShort }} · {{ r.concept }}</span><span style="font-weight:500;white-space:nowrap">{{ r.amountTxt }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vConsultas }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap">
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Consultas</h1>
+        <span style="font-size:14px;color:#7d5c55">{{ msgSummary }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start">
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ msgList }}" as="m" hint-placeholder-count="3">
+            <button onClick="{{ m.pick }}" style="text-align:left;font-family:'Jost',sans-serif;border:none;border-radius:14px;padding:14px;cursor:pointer;background:{{ m.bg }};display:flex;flex-direction:column;gap:4px">
+              <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0"><span style="display:flex;align-items:center;gap:8px;font-size:15px;color:#3e231e;min-width:0;font-weight:{{ m.weight }}"><span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:{{ m.dot }}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.name }}</span></span><span style="font-size:12px;color:#8a6a63;white-space:nowrap">{{ m.when }}</span></span>
+              <span style="font-size:12px;color:#b0894f">{{ m.service }}</span>
+              <span style="font-size:13px;color:#7d5c55;line-height:1.45">{{ m.snippet }}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{ emptyInbox }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:20px 14px;font-size:14px;color:#7d5c55">No hay consultas todavía.</p></sc-if>
+        </div>
+        <sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#3e231e;line-height:1.1">{{ msg.name }}</span><span style="font-size:14px;color:#7d5c55">{{ msg.contact }}</span></div>
+              <span style="font-size:12px;padding:5px 12px;border-radius:999px;background:{{ msg.badgeBg }};color:{{ msg.badgeColor }}">{{ msg.status }}</span>
+            </div>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:#7d5c55"><span>Servicio: <span style="color:#3e231e">{{ msg.service }}</span></span><span>Recibida: <span style="color:#3e231e">{{ msg.when }}</span></span></div>
+            <p style="margin:0;font-size:17px;line-height:1.65;color:#3e231e;background:#fbf4f1;border-radius:16px;padding:20px 22px">{{ msg.text }}</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <sc-if value="{{ msg.hasPhone }}" hint-placeholder-val="{{ true }}"><a href="{{ msg.wa }}" target="_blank" style="background:#25a35a;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:500" style-hover="background:#1e8a4b;color:#fff">Responder por WhatsApp</a></sc-if>
+              <sc-if value="{{ msg.hasEmail }}" hint-placeholder-val="{{ false }}"><a href="{{ msg.mail }}" style="border:1px solid #a24f59;color:#a24f59;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500">Responder por correo</a></sc-if>
+              <button onClick="{{ msg.markDone }}" style="font-family:'Jost',sans-serif;background:#fff;color:#3e231e;border:1px solid #e6d0ca;padding:11px 20px;border-radius:999px;font-size:14px;cursor:pointer">Marcar como respondida</button>
+              <button onClick="{{ msg.remove }}" style="margin-left:auto;font-family:'Jost',sans-serif;background:none;border:none;color:#a8323f;font-size:13px;cursor:pointer;text-decoration:underline">Eliminar</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noMsg }}" hint-placeholder-val="{{ true }}">
+          <div style="border:1px dashed #e6d0ca;border-radius:22px;min-height:260px;display:flex;align-items:center;justify-content:center;padding:32px"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#a07a72">Selecciona una consulta para leerla</span></div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vPrecios }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Precios de la web</h1><span style="font-size:15px;color:#6e4c45">Al guardar, los precios se actualizan en la landing, el test y la venta de paquetes.</span></div>
+        <a href="Benya Spa v2.dc.html" target="_blank" style="font-size:14px;font-weight:500;border-bottom:1px solid #a24f59;padding-bottom:2px">Ver landing</a>
+      </div>
+      <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:8px 28px">
+        <sc-for list="{{ priceRows }}" as="p" hint-placeholder-count="10">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid #f3e6e2">
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;color:#3e231e;font-weight:500">{{ p.label }}</span><span style="font-size:13px;color:#8a6a63">{{ p.sec }}</span></div>
+            <label style="display:flex;align-items:center;gap:8px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1;padding:0 14px"><span style="font-size:15px;color:#7d5c55">S/</span><input type="number" step="0.1" min="0" value="{{ p.value }}" onChange="{{ p.onChange }}" style="font-family:'Jost',sans-serif;font-size:16px;color:#3e231e;padding:12px 0;border:none;background:transparent;outline:none;width:100%;min-width:0"></label>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap">
+        <button onClick="{{ savePrices }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">Guardar y publicar</button>
+        <sc-if value="{{ priceDirty }}" hint-placeholder-val="{{ false }}"><button onClick="{{ discardPrices }}" style="font-family:'Jost',sans-serif;background:#fff;color:#3e231e;border:1px solid #e6d0ca;padding:13px 22px;border-radius:999px;font-size:14px;cursor:pointer">Descartar cambios</button></sc-if>
+        <button onClick="{{ resetPrices }}" style="margin-left:auto;font-family:'Jost',sans-serif;background:none;border:none;color:#8a6a63;font-size:13px;cursor:pointer;text-decoration:underline">Restaurar precios originales</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vImagenes }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Imágenes de la web</h1><span style="font-size:15px;color:#6e4c45">Sube una foto nueva y se publica al instante. Recomendado: JPG horizontal o vertical de buena calidad.</span></div>
+        <a href="Benya Spa v2.dc.html" target="_blank" style="font-size:14px;font-weight:500;border-bottom:1px solid #a24f59;padding-bottom:2px">Ver landing</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;align-items:start">
+        <sc-for list="{{ imgRows }}" as="r" hint-placeholder-count="9">
+          <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="aspect-ratio:4/3;background:#f0dcd6;overflow:hidden;position:relative"><img src="{{ r.src }}" alt="{{ r.label }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+            <div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;color:#3e231e;font-weight:500">{{ r.label }}</span><span style="font-size:12px;color:#8a6a63">{{ r.status }}</span></div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <label style="font-size:13px;font-weight:500;background:#a24f59;color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap">Cambiar imagen<input type="file" accept="image/*" onChange="{{ r.onFile }}" style="display:none"></label>
+                <sc-if value="{{ r.custom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.reset }}" style="font-family:'Jost',sans-serif;background:none;border:none;color:#8a6a63;font-size:13px;cursor:pointer;text-decoration:underline">Restaurar</button></sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ vContacto }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:48px;color:#3e231e">Contacto y horarios</h1><span style="font-size:15px;color:#6e4c45">Al guardar se actualizan los botones de WhatsApp, la sección de contacto, el mapa y los horarios de la web.</span></div>
+        <a href="Benya Spa v2.dc.html#ubicacion" target="_blank" style="font-size:14px;font-weight:500;border-bottom:1px solid #a24f59;padding-bottom:2px">Ver landing</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <sc-for list="{{ contactGroups }}" as="g" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:26px 28px;display:flex;flex-direction:column;gap:14px">
+              <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">{{ g.title }}</span>
+              <sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="3">
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#3e231e;font-weight:500">{{ f.label }}
+                  <input type="text" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" style="font-family:'Jost',sans-serif;font-size:15px;font-weight:400;color:#3e231e;padding:12px 14px;border:1px solid #e6d0ca;border-radius:12px;background:#fbf4f1">
+                  <sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:#8a6a63">{{ f.hint }}</span></sc-if>
+                </label>
+              </sc-for>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button onClick="{{ saveContact }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#7d3741">Guardar y publicar</button>
+            <sc-if value="{{ contactDirty }}" hint-placeholder-val="{{ false }}"><button onClick="{{ discardContact }}" style="font-family:'Jost',sans-serif;background:#fff;color:#3e231e;border:1px solid #e6d0ca;padding:13px 22px;border-radius:999px;font-size:14px;cursor:pointer">Descartar cambios</button></sc-if>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #f0e0db;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;position:sticky;top:24px">
+          <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b0894f;font-weight:500">Vista previa del mapa</span>
+          <sc-if value="{{ ctHasMap }}" hint-placeholder-val="{{ false }}">
+            <div style="aspect-ratio:4/3;border-radius:16px;overflow:hidden;position:relative;background:#f0dcd6"><iframe src="{{ ctMapSrc }}" title="Mapa" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+          </sc-if>
+          <sc-if value="{{ ctNoMap }}" hint-placeholder-val="{{ true }}">
+            <div style="aspect-ratio:4/3;border-radius:16px;background:repeating-linear-gradient(45deg,#f3e3de 0 12px,#f8ece8 12px 24px);display:flex;align-items:center;justify-content:center"><span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#8a6a63;background:#fbf4f1;padding:8px 12px;border-radius:8px">escribe la dirección para ver el mapa</span></div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+</div>
+</sc-if>
+
+<sc-if value="{{ receiptOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeReceipt }}" style="position:fixed;inset:0;z-index:40;background:rgba(62,35,30,0.45);display:flex;align-items:center;justify-content:center;padding:20px">
+    <div onClick="{{ stop }}" style="background:#fff;border-radius:20px;width:100%;max-width:420px;padding:36px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;line-height:1"><span style="letter-spacing:0.28em;font-size:16px;color:#3e231e">BENYA SPA</span><span style="font-size:10px;letter-spacing:0.2em;color:#a24f59;margin-top:5px;text-transform:uppercase">Estética, belleza y salud</span></div><span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#7d5c55">{{ rc.n }}</span></div>
+      <div style="border-top:1px dashed #e6d0ca;border-bottom:1px dashed #e6d0ca;padding:16px 0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#5a3a34">
+        <div style="display:flex;justify-content:space-between"><span>Clienta</span><span style="color:#3e231e">{{ userName }}</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Fecha</span><span style="color:#3e231e">{{ rc.dateLong }}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:20px"><span>Concepto</span><span style="color:#3e231e;text-align:right">{{ rc.concept }}</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Medio de pago</span><span style="color:#3e231e">{{ rc.method }}</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;color:#7d5c55">Total</span><span style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#a24f59;font-weight:600">{{ rc.amountTxt }}</span></div>
+      <button onClick="{{ closeReceipt }}" style="font-family:'Jost',sans-serif;background:#a24f59;color:#fff;border:none;padding:13px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer">Cerrar</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:50;background:#3e231e;color:#fff;padding:14px 24px;border-radius:999px;font-size:14px;box-shadow:0 14px 30px -10px rgba(0,0,0,0.4)">{{ toast }}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TODAY = '2026-12-05';
+const KEY = 'benya_portal_db_v1';
+const STAFF = { email: 'spa@benyaspa.pe', pass: 'admin123' };
+const PACKS = [
+  { name: 'Liporeductor Intensivo', total: 10, price: 299 },
+  { name: 'Carboxiterapia corporal', total: 10, price: 299.9 },
+  { name: 'Pack Reductor 01 · Abdomen & Cintura', total: 5, price: 200 },
+  { name: 'Pack Reductor 02 · Abdomen, Cintura & Laterales', total: 6, price: 300 },
+  { name: 'Pack Reductor 03 · Espalda Total', total: 7, price: 380 },
+  { name: 'Pack Reductor 04 · Espalda + Brazos', total: 8, price: 450 }
+];
+const SINGLE = ['Facial Glow', 'Maquillaje de Promoción', 'Maquillaje + Peinado Básico'];
+const CARE = [
+  { t: 'Carboxiterapia', keys: ['Carboxiterapia', 'Liporeductor'], items: ['Toma al menos 2 litros de agua al día.', 'Evita baños calientes, sauna o sol directo por 24 horas.', 'Es normal sentir leve calor o ver pequeños moretones; desaparecen en días.', 'Realiza actividad física para potenciar los resultados.'] },
+  { t: 'Lipoláser y Ultracavitación', keys: ['Liporeductor', 'Pack Reductor 01', 'Pack Reductor 02', 'Pack Reductor 04'], items: ['Camina o haz ejercicio suave hasta 48 horas después.', 'Hidrátate bien para eliminar la grasa movilizada.', 'Reduce harinas, azúcares, alcohol y frituras durante tu tratamiento.', 'Evita comidas pesadas justo antes de la sesión.'] },
+  { t: 'Vacunterapia y Drenaje', keys: ['Pack Reductor 03', 'Pack Reductor 04', 'Liporeductor'], items: ['Usa ropa cómoda y holgada después de la sesión.', 'Disminuye la sal para evitar retención de líquidos.', 'Bebe agua o infusiones sin azúcar.', 'Respeta el calendario de sesiones para mejores resultados.'] },
+  { t: 'Facial Glow', keys: ['Facial'], items: ['No te maquilles por 12 horas.', 'Usa protector solar todos los días.', 'Evita exfoliantes y ácidos por 3 días.', 'Hidrata tu piel mañana y noche.'] }
+];
+const SITE_KEY = 'benya_site_v1';
+const DEF_PRICES = { carboxi: 299.9, lipo: 299, pack1: 200, pack2: 300, pack3: 380, pack4: 450, facial: 129, facialReg: 150, makeup1: 200, makeup2: 280 };
+const DEF_IMGS = { hero: 'img/lipo.png', carboxi: 'img/carboxi.png', lipo: 'img/lipo.png', pack1: 'img/pack1.png', pack2: 'img/pack2.png', pack3: 'img/pack3.png', pack4: 'img/pack4.png', facial: 'img/facial.png', makeup: 'img/makeup.png' };
+const PRICE_FIELDS = [
+  ['carboxi', 'Carboxiterapia corporal', 'Tratamientos corporales · 10 sesiones'], ['lipo', 'Liporeductor Intensivo', 'Tratamientos corporales · 10 sesiones'],
+  ['pack1', 'Pack Reductor 01 · Abdomen & Cintura', 'Packs reductores · 5 sesiones'], ['pack2', 'Pack Reductor 02 · Abdomen, Cintura & Laterales', 'Packs reductores · 6 sesiones'],
+  ['pack3', 'Pack Reductor 03 · Espalda Total', 'Packs reductores · 7 sesiones'], ['pack4', 'Pack Reductor 04 · Espalda + Brazos', 'Packs reductores · 8 sesiones'],
+  ['facial', 'Facial Glow · precio promoción', 'Facial'], ['facialReg', 'Facial Glow · precio regular (tachado)', 'Facial'],
+  ['makeup1', 'Maquillaje de Promoción', 'Studio Makeup'], ['makeup2', 'Maquillaje + Peinado Básico', 'Studio Makeup']
+];
+const IMG_FIELDS = [['hero', 'Portada (hero)'], ['carboxi', 'Carboxiterapia'], ['lipo', 'Liporeductor Intensivo'], ['pack1', 'Pack Reductor 01'], ['pack2', 'Pack Reductor 02'], ['pack3', 'Pack Reductor 03'], ['pack4', 'Pack Reductor 04'], ['facial', 'Facial Glow'], ['makeup', 'Studio Makeup']];
+const DEF_CONTACT = { wa1: '949836018', wa2: '938803801', phone: '3139738', address: '', reference: '', hoursWeek: '', hoursSat: '', hoursSun: '' };
+const CONTACT_GROUPS = [
+  ['Teléfonos', [['wa1', 'WhatsApp principal', 'Se usa en todos los botones de WhatsApp de la web', '9XX XXX XXX'], ['wa2', 'WhatsApp secundario', 'Opcional', '9XX XXX XXX'], ['phone', 'Teléfono fijo', 'Opcional', 'XXX XXXX']]],
+  ['Ubicación', [['address', 'Dirección', 'Con distrito y ciudad para que el mapa la encuentre', 'Av. Ejemplo 123, Distrito, Lima'], ['reference', 'Referencia', 'Opcional', 'Frente al parque…, 2.º piso']]],
+  ['Horarios', [['hoursWeek', 'Lunes a viernes', '', '9:00 a. m. – 8:00 p. m.'], ['hoursSat', 'Sábado', '', '9:00 a. m. – 6:00 p. m.'], ['hoursSun', 'Domingo', '', 'Con cita previa']]]
+];
+const PACK_KEYS = ['lipo', 'carboxi', 'pack1', 'pack2', 'pack3', 'pack4'];
+const SEED_MSGS = [
+  { id: 'm1', date: '2026-12-04T18:22', name: 'Lucía Torres', phone: '51955111222', email: 'lucia@correo.com', service: 'Liporeductor Intensivo (10 sesiones)', text: 'Hola, ¿cuántas sesiones necesitaría para ver resultados en abdomen? ¿Atienden los domingos?', status: 'Nueva' },
+  { id: 'm2', date: '2026-12-03T10:05', name: 'Andrea Salas', phone: '51966333444', email: '', service: 'Maquillaje + Peinado Básico', text: 'Quisiera reservar maquillaje y peinado para el 20 de diciembre a las 5 pm, somos 2 personas.', status: 'Respondida' }
+];
+const loadSite = () => { let s = {}; try { s = JSON.parse(localStorage.getItem(SITE_KEY)) || {}; } catch (e) {} return { prices: { ...DEF_PRICES, ...(s.prices || {}) }, imgs: { ...DEF_IMGS, ...(s.imgs || {}) }, contact: { ...DEF_CONTACT, ...(s.contact || {}) }, messages: s.messages || SEED_MSGS }; };
+const resizeImg = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const sc = Math.min(1, 1200 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.82)); }; img.onerror = rej; img.src = r.result; }; r.onerror = rej; r.readAsDataURL(file); });
+const METHODS = ['Incluido en paquete', 'Yape', 'Plin', 'Efectivo', 'Tarjeta'];
+const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const WD = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const d = s => new Date(s + 'T12:00:00');
+const fShort = s => { const x = d(s); return x.getDate() + ' ' + MON[x.getMonth()]; };
+const fLong = s => { const x = d(s); return WD[x.getDay()] + ' ' + x.getDate() + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][x.getMonth()]; };
+const money = n => 'S/ ' + Number(n).toFixed(2);
+const seed = () => ({
+  nextReceipt: 140,
+  clients: [
+    { id: 'c1', name: 'María López', email: 'maria@correo.com', pass: 'benya123', phone: '51987654321', ref: 'MARIA-B7K', referrals: 1, reminders: true, stamps: 7,
+      packages: [{ name: 'Liporeductor Intensivo', total: 10, used: 6 }],
+      appts: [{ id: 'a1', date: '2026-12-09', time: '10:00', service: 'Liporeductor Intensivo', status: 'Confirmada' }, { id: 'a2', date: '2026-12-12', time: '10:00', service: 'Liporeductor Intensivo', status: 'Confirmada' }],
+      measures: [{ date: '2026-11-14', cintura: 82, abdomen: 94, peso: 68.5 }, { date: '2026-11-18', cintura: 81.2, abdomen: 93, peso: 68.1 }, { date: '2026-11-21', cintura: 80.3, abdomen: 91.8, peso: 67.6 }, { date: '2026-11-25', cintura: 79.2, abdomen: 90.5, peso: 67.2 }, { date: '2026-11-28', cintura: 78.5, abdomen: 89.6, peso: 66.9 }, { date: '2026-12-02', cintura: 77.6, abdomen: 88.4, peso: 66.3 }],
+      receipts: [{ n: 'B001-0124', date: '2026-11-14', concept: 'Liporeductor Intensivo · 10 sesiones', amount: 299, method: 'Yape' }, { n: 'B001-0133', date: '2026-11-28', concept: 'Facial Glow', amount: 129, method: 'Plin' }],
+      coupons: [{ code: 'BENYA10', desc: '10% en tu primera cita', used: true }, { code: 'AMIGA-LUCIA', desc: '1 sesión extra por referir a Lucía', used: false }],
+      gifts: [{ code: 'GC-2048', amount: 'S/ 100', from: 'Regalo de Ana' }] },
+    { id: 'c2', name: 'Rosa Quispe', email: 'rosa@correo.com', pass: 'benya123', phone: '51912345678', ref: 'ROSA-Q2M', referrals: 0, reminders: true, stamps: 2,
+      packages: [{ name: 'Pack Reductor 03 · Espalda Total', total: 7, used: 2 }],
+      appts: [{ id: 'a3', date: '2026-12-06', time: '16:00', service: 'Pack Reductor 03 · Espalda Total', status: 'Por confirmar' }],
+      measures: [], receipts: [{ n: 'B001-0137', date: '2026-11-30', concept: 'Pack Reductor 03 · 7 sesiones', amount: 380, method: 'Efectivo' }],
+      coupons: [{ code: 'BENYA10', desc: '10% en tu primera cita', used: true }], gifts: [] },
+    { id: 'c3', name: 'Carla Mendoza', email: 'carla@correo.com', pass: 'benya123', phone: '51998877665', ref: 'CARLA-T4P', referrals: 0, reminders: false, stamps: 0,
+      packages: [], appts: [{ id: 'a4', date: '2026-12-20', time: '15:00', service: 'Maquillaje + Peinado Básico', status: 'Por confirmar' }],
+      measures: [], receipts: [], coupons: [{ code: 'BENYA10', desc: '10% en tu primera cita', used: false }], gifts: [] }
+  ]
+});
+const sortAppts = a => a.filter(x => x.date >= TODAY).sort((p, q) => (p.date + p.time).localeCompare(q.date + q.time));
+const badge = st => st === 'Confirmada' ? { badgeBg: '#e7f6ec', badgeColor: '#1f6b3f' } : { badgeBg: '#fbf0dc', badgeColor: '#8a5a12' };
+const remindMsg = (c, a) => `Hola ${c.name.split(' ')[0]}, te recordamos tu sesión en Benya Spa el ${fLong(a.date)} a las ${a.time} (${a.service}). Responde SÍ para confirmar. #BenyaSpaPiensaEnTi`;
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let db = null;
+    try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    const sess = (() => { try { return JSON.parse(localStorage.getItem(KEY + '_session')); } catch (e) { return null; } })();
+    this.state = { site: loadSite(), priceDraft: null, contactDraft: null, selMsg: null, db: db || seed(), user: sess, tab: 'login', view: sess ? (sess.role === 'staff' ? 'agenda' : 'inicio') : 'inicio', err: '', lEmail: '', lPass: '', rName: '', rEmail: '', rPhone: '', rPass: '', nService: '', nDate: '', nTime: '10:00', selId: 'c1', sTreat: '', sCint: '', sAbd: '', sPeso: '', sAmount: '', sMethod: METHODS[0], sPack: '0', receipt: null, toast: '' };
+  }
+  save(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  componentDidMount() { this.onStore = e => { if (e.key === SITE_KEY) this.setState({ site: loadSite() }); }; window.addEventListener('storage', this.onStore); }
+  componentWillUnmount() { window.removeEventListener('storage', this.onStore); }
+  updateSite(fn, msg) {
+    const site = JSON.parse(JSON.stringify(this.state.site));
+    fn(site);
+    try { localStorage.setItem(SITE_KEY, JSON.stringify(site)); } catch (e) { return this.flash('No hay espacio suficiente. Usa una imagen más liviana.'); }
+    this.setState({ site });
+    if (msg) this.flash(msg);
+  }
+  async uploadImg(k, e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try { const url = await resizeImg(f); this.updateSite(s => { s.imgs[k] = url; }, 'Imagen actualizada en la web.'); } catch (err) { this.flash('No se pudo leer la imagen.'); }
+    e.target.value = '';
+  }
+  setUser(user) { localStorage.setItem(KEY + '_session', JSON.stringify(user)); this.setState({ user, err: '', view: user && user.role === 'staff' ? 'agenda' : 'inicio' }); }
+  flash(t) { clearTimeout(this.tt); this.setState({ toast: t }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  update(id, fn, msg) {
+    this.setState(s => { const db = JSON.parse(JSON.stringify(s.db)); fn(db.clients.find(c => c.id === id), db); this.save(db); return { db }; });
+    if (msg) this.flash(msg);
+  }
+  login(email, pass) {
+    const e = (email || '').trim().toLowerCase();
+    if (e === STAFF.email && pass === STAFF.pass) return this.setUser({ role: 'staff' });
+    const c = this.state.db.clients.find(c => c.email === e && c.pass === pass);
+    if (!c) return this.setState({ err: 'Correo o contraseña incorrectos.' });
+    this.setUser({ role: 'client', id: c.id });
+  }
+  register() {
+    const s = this.state;
+    if (!s.rName.trim() || !s.rEmail.trim() || !s.rPhone.trim() || s.rPass.length < 6) return this.setState({ err: 'Completa todos los campos. La contraseña debe tener al menos 6 caracteres.' });
+    const email = s.rEmail.trim().toLowerCase();
+    if (s.db.clients.some(c => c.email === email)) return this.setState({ err: 'Ya existe una cuenta con ese correo.' });
+    const id = 'c' + Date.now();
+    const first = s.rName.trim().split(' ')[0].toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const c = { id, name: s.rName.trim(), email, pass: s.rPass, phone: '51' + s.rPhone.replace(/\D/g, '').slice(-9), ref: first + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(), referrals: 0, reminders: true, stamps: 0, packages: [], appts: [], measures: [], receipts: [], coupons: [{ code: 'BENYA10', desc: '10% en tu primera cita', used: false }], gifts: [] };
+    const db = { ...s.db, clients: [...s.db.clients, c] };
+    this.save(db);
+    this.setState({ db });
+    this.setUser({ role: 'client', id });
+    this.flash('¡Bienvenida a Club Benya!');
+  }
+  registerSession(c) {
+    const s = this.state;
+    const treat = s.sTreat || (c.packages.find(p => p.used < p.total) || {}).name || PACKS[0].name;
+    const free = c.stamps >= 9;
+    this.update(c.id, (x, db) => {
+      if (free) {
+        x.stamps = 0;
+        x.receipts.push({ n: 'B001-0' + db.nextReceipt++, date: TODAY, concept: treat + ' · Sesión de regalo Club Benya', amount: 0, method: 'Club Benya' });
+      } else {
+        x.stamps += 1;
+        const p = x.packages.find(p => p.name === treat && p.used < p.total);
+        if (p) p.used += 1;
+        const amt = parseFloat(s.sAmount) || 0;
+        if (amt > 0) x.receipts.push({ n: 'B001-0' + db.nextReceipt++, date: TODAY, concept: treat + ' · sesión', amount: amt, method: s.sMethod === METHODS[0] ? 'Efectivo' : s.sMethod });
+      }
+      if (s.sCint || s.sAbd || s.sPeso) {
+        const last = x.measures[x.measures.length - 1] || {};
+        x.measures.push({ date: TODAY, cintura: parseFloat(s.sCint) || last.cintura || 0, abdomen: parseFloat(s.sAbd) || last.abdomen || 0, peso: parseFloat(s.sPeso) || last.peso || 0 });
+      }
+      const i = x.appts.findIndex(a => a.date <= TODAY && a.service === treat);
+      if (i >= 0) x.appts.splice(i, 1);
+    }, free ? 'Sesión de regalo canjeada. Tarjeta reiniciada.' : 'Sesión registrada y sello agregado.');
+    this.setState({ sCint: '', sAbd: '', sPeso: '', sAmount: '' });
+  }
+  renderVals() {
+    const s = this.state;
+    const u = s.user;
+    const isStaff = u && u.role === 'staff';
+    const c = u && u.role === 'client' ? s.db.clients.find(x => x.id === u.id) : null;
+    const val = k => e => this.setState({ [k]: e.target.value, err: '' });
+    const go = v => () => this.setState({ view: v });
+    const base = {
+      isAuth: !u || (!isStaff && !c), isApp: !!(isStaff || c),
+      isLoginTab: s.tab === 'login', isRegTab: s.tab === 'register',
+      loginTabBg: s.tab === 'login' ? '#fff' : 'transparent', regTabBg: s.tab === 'register' ? '#fff' : 'transparent',
+      tabLogin: () => this.setState({ tab: 'login', err: '' }), tabRegister: () => this.setState({ tab: 'register', err: '' }),
+      lEmail: s.lEmail, lPass: s.lPass, rName: s.rName, rEmail: s.rEmail, rPhone: s.rPhone, rPass: s.rPass,
+      onLEmail: val('lEmail'), onLPass: val('lPass'), onRName: val('rName'), onREmail: val('rEmail'), onRPhone: val('rPhone'), onRPass: val('rPass'),
+      doLogin: () => this.login(s.lEmail, s.lPass), doRegister: () => this.register(),
+      demoClient: () => this.login('maria@correo.com', 'benya123'), demoStaff: () => this.login(STAFF.email, STAFF.pass),
+      hasErr: !!s.err, err: s.err,
+      logout: () => { localStorage.removeItem(KEY + '_session'); this.setState({ user: null, lPass: '' }); },
+      hasToast: !!s.toast, toast: s.toast,
+      stop: e => e.stopPropagation(), closeReceipt: () => this.setState({ receipt: null }),
+      receiptOpen: !!s.receipt, rc: s.receipt || {}, times: ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'],
+      userName: isStaff ? 'Personal Benya Spa' : c ? c.name : '', roleLabel: isStaff ? 'Panel del spa' : 'Club Benya'
+    };
+    const SV = ['agenda','clientas','consultas','precios','imagenes','contacto'];
+    ['inicio','citas','progreso','recibos','beneficios','cuidados', ...SV].forEach(v => base['v' + v[0].toUpperCase() + v.slice(1)] = s.view === v && (isStaff ? SV.includes(v) : !SV.includes(v)));
+    const msgs = s.site.messages || [];
+    const newCount = msgs.filter(m => m.status === 'Nueva').length;
+    const navDef = isStaff ? [['agenda','Agenda'],['clientas','Clientas'],['consultas', 'Consultas' + (newCount ? ' (' + newCount + ')' : '')],['precios','Precios'],['imagenes','Imágenes'],['contacto','Contacto y horarios']] : [['inicio','Inicio'],['citas','Mis sesiones'],['progreso','Mi progreso'],['recibos','Recibos'],['beneficios','Beneficios'],['cuidados','Cuidados']];
+    base.navItems = navDef.map(([k, l]) => ({ label: l, go: go(k), bg: s.view === k ? 'rgba(255,255,255,0.1)' : 'transparent', color: s.view === k ? '#fff' : '#cbb2ab' }));
+    const fmtR = r => ({ ...r, dateShort: fShort(r.date), dateLong: fLong(r.date), amountTxt: money(r.amount) });
+
+    if (c) {
+      const appts = sortAppts(c.appts);
+      const next = appts[0];
+      const p = c.packages.find(p => p.used < p.total);
+      const ms = c.measures;
+      const st = (k, lab, unit) => { const a = ms[0], b = ms[ms.length - 1]; if (!a) return { label: lab, diff: '—', start: '—', now: '—' }; const dd = +(b[k] - a[k]).toFixed(1); return { label: lab, diff: (dd > 0 ? '+' : dd < 0 ? '−' : '') + Math.abs(dd) + ' ' + unit, start: a[k] + ' ' + unit, now: b[k] + ' ' + unit }; };
+      const cv = ms.map(m => m.cintura); const mn = Math.min(...cv), mx = Math.max(...cv);
+      const left = 9 - c.stamps;
+      const treats = [...new Set([...c.packages.filter(p => p.used < p.total).map(p => p.name), ...PACKS.map(p => p.name), ...SINGLE])];
+      const mine = c.packages.map(p => p.name).join(' ');
+      Object.assign(base, {
+        firstName: c.name.split(' ')[0],
+        hasNext: !!next, noNext: !next,
+        next: next ? { ...next, dateLong: fLong(next.date) } : {},
+        goCitas: go('citas'), goProgreso: go('progreso'),
+        hasPkg: !!p, noPkg: !p,
+        pkg: p ? { name: p.name, used: p.used, total: p.total, left: p.total - p.used, pct: (p.used / p.total * 100) + '%', renew: p.total - p.used <= 3 } : {},
+        renewLink: 'https://wa.me/51' + String(s.site.contact.wa1).replace(/\D/g, '') + '?text=' + encodeURIComponent(`Hola, soy ${c.name}. Quiero renovar mi paquete${p ? ' de ' + p.name : ''}.`),
+        stampCount: c.stamps,
+        stamps: Array.from({ length: 10 }, (_, i) => i === 9 ? { label: 'Regalo', bg: c.stamps >= 9 ? '#e3c48f' : 'transparent', color: c.stamps >= 9 ? '#3e231e' : '#e3c48f', border: '#e3c48f' } : i < c.stamps ? { label: '✓', bg: 'rgba(227,196,143,0.2)', color: '#e3c48f', border: '#e3c48f' } : { label: i + 1, bg: 'transparent', color: '#9c847d', border: 'rgba(255,255,255,0.22)' }),
+        stampMsg: left <= 0 ? '¡Tu próxima sesión es de regalo!' : `Te ${left === 1 ? 'falta 1 sesión' : 'faltan ' + left + ' sesiones'} para tu sesión de regalo.`,
+        stats: [st('cintura', 'Cintura', 'cm'), st('abdomen', 'Abdomen', 'cm'), st('peso', 'Peso', 'kg')],
+        bars: ms.map((m, i) => ({ val: m.cintura, label: 'S' + (i + 1) + ' · ' + fShort(m.date), h: (mx === mn ? 120 : 40 + (m.cintura - mn) / (mx - mn) * 120) + 'px', bg: i === ms.length - 1 ? '#a24f59' : '#e8c8c2' })),
+        measureRows: [...ms].reverse().map(m => ({ ...m, date: fShort(m.date) })),
+        appts: appts.map(a => ({ ...a, ...badge(a.status), mon: MON[d(a.date).getMonth()], day: d(a.date).getDate(), weekday: WD[d(a.date).getDay()], cancel: () => this.update(c.id, x => { x.appts = x.appts.filter(y => y.id !== a.id); }, 'Sesión cancelada.') })),
+        noAppts: appts.length === 0,
+        treatOptions: treats, nService: s.nService || treats[0], nDate: s.nDate, nTime: s.nTime,
+        onNService: val('nService'), onNDate: val('nDate'), onNTime: val('nTime'),
+        addAppt: () => { if (!s.nDate) return this.flash('Elige una fecha.'); this.update(c.id, x => x.appts.push({ id: 'a' + Date.now(), date: s.nDate, time: s.nTime, service: s.nService || treats[0], status: 'Por confirmar' }), 'Sesión separada. Te confirmaremos por WhatsApp.'); this.setState({ nDate: '' }); },
+        receipts: [...c.receipts].reverse().map(r => ({ ...fmtR(r), open: () => this.setState({ receipt: fmtR(r) }) })),
+        refCode: c.ref, referrals: c.referrals,
+        shareLink: 'https://wa.me/?text=' + encodeURIComponent(`Te invito a Benya Spa. Usa mi código ${c.ref} en tu primera cita y ambas recibimos una sesión extra.`),
+        coupons: c.coupons.map(x => ({ ...x, status: x.used ? 'Usado' : 'Disponible', bg: x.used ? '#f1ebe9' : '#e7f6ec', color: x.used ? '#8a6a63' : '#1f6b3f' })),
+        gifts: c.gifts, noGifts: c.gifts.length === 0,
+        care: CARE.map(x => { const m = x.keys.some(k => mine.includes(k)); return { ...x, mine: m, border: m ? '#a24f59' : '#f0e0db' }; }).sort((a, b) => b.mine - a.mine),
+        toggleRem: () => this.update(c.id, x => { x.reminders = !x.reminders; }),
+        remBg: c.reminders ? '#25a35a' : '#d9c9c4', remJustify: c.reminders ? 'flex-end' : 'flex-start',
+        remStatus: c.reminders ? 'Activados: te escribiremos un día antes de cada sesión.' : 'Desactivados.',
+        reminderPreview: next ? remindMsg(c, next) : 'Cuando separes una sesión, recibirás un mensaje como este.'
+      });
+    }
+
+    if (isStaff) {
+      const all = [];
+      s.db.clients.forEach(cl => sortAppts(cl.appts).forEach(a => all.push({ a, cl })));
+      all.sort((p, q) => (p.a.date + p.a.time).localeCompare(q.a.date + q.a.time));
+      const sel = s.db.clients.find(x => x.id === s.selId) || s.db.clients[0];
+      const sp = sel.packages.find(p => p.used < p.total);
+      const treats = [...new Set([...(sp ? [sp.name] : []), ...PACKS.map(p => p.name), ...SINGLE])];
+      Object.assign(base, {
+        agenda: all.map(({ a, cl }) => ({ ...a, ...badge(a.status), client: cl.name, mon: MON[d(a.date).getMonth()], day: d(a.date).getDate(), pending: a.status !== 'Confirmada',
+          confirm: () => this.update(cl.id, x => { x.appts.find(y => y.id === a.id).status = 'Confirmada'; }, 'Sesión confirmada.'),
+          remind: 'https://wa.me/' + cl.phone + '?text=' + encodeURIComponent(remindMsg(cl, a)),
+          openClient: () => this.setState({ view: 'clientas', selId: cl.id, sTreat: '' }) })),
+        clientList: s.db.clients.map(cl => ({ name: cl.name, sub: cl.stamps + '/9 sellos · ' + (cl.packages.find(p => p.used < p.total) ? 'Paquete activo' : 'Sin paquete'), bg: cl.id === sel.id ? '#f7ebe7' : 'transparent', pick: () => this.setState({ selId: cl.id, sTreat: '' }) })),
+        sc: { name: sel.name, email: sel.email, phoneTxt: '+' + sel.phone, stamps: sel.stamps, stampNote: sel.stamps >= 9 ? 'Próxima sesión: regalo' : 'Faltan ' + (9 - sel.stamps) + ' para regalo', pkgTxt: sp ? `${sp.name} · ${sp.used}/${sp.total}` : 'Sin paquete activo' },
+        staffTreatOptions: treats, sTreat: s.sTreat || treats[0], onSTreat: val('sTreat'),
+        sCint: s.sCint, sAbd: s.sAbd, sPeso: s.sPeso, sAmount: s.sAmount, sMethod: s.sMethod,
+        onSCint: val('sCint'), onSAbd: val('sAbd'), onSPeso: val('sPeso'), onSAmount: val('sAmount'), onSMethod: val('sMethod'),
+        methods: METHODS,
+        registerLabel: sel.stamps >= 9 ? 'Canjear sesión de regalo' : 'Registrar sesión y sellar',
+        registerSession: () => this.registerSession(sel),
+        packOptions: PACKS.map((p, i) => ({ value: String(i), label: `${p.name} · ${p.total} ses. · ${money(s.site.prices[PACK_KEYS[i]])}` })),
+        sPack: s.sPack, onSPack: val('sPack'),
+        sellPack: () => { const pk = PACKS[+s.sPack]; this.update(sel.id, (x, db) => { x.packages.push({ name: pk.name, total: pk.total, used: 0 }); x.receipts.push({ n: 'B001-0' + db.nextReceipt++, date: TODAY, concept: pk.name + ' · ' + pk.total + ' sesiones', amount: s.site.prices[PACK_KEYS[+s.sPack]], method: 'Yape' }); }, 'Paquete asignado y recibo emitido.'); },
+        scReceipts: [...sel.receipts].reverse().slice(0, 4).map(fmtR),
+        msgSummary: msgs.length + ' consultas · ' + newCount + ' nuevas',
+        msgList: msgs.map(m => ({ name: m.name, service: m.service, when: fShort(m.date.slice(0, 10)) + ' · ' + m.date.slice(11, 16), snippet: m.text.length > 70 ? m.text.slice(0, 70) + '…' : m.text, dot: m.status === 'Nueva' ? '#a24f59' : 'transparent', weight: m.status === 'Nueva' ? '600' : '400', bg: s.selMsg === m.id ? '#f7ebe7' : 'transparent',
+          pick: () => { this.setState({ selMsg: m.id }); if (m.status === 'Nueva') this.updateSite(x => { x.messages = (x.messages || []).map(y => y.id === m.id ? { ...y, status: 'Leída' } : y); }); } })),
+        hasMsg: !!msgs.find(m => m.id === s.selMsg), noMsg: !msgs.find(m => m.id === s.selMsg), emptyInbox: msgs.length === 0,
+        msg: (() => { const m = msgs.find(m => m.id === s.selMsg); if (!m) return {}; const first = m.name.split(' ')[0]; return { ...m, when: fLong(m.date.slice(0, 10)) + ' · ' + m.date.slice(11, 16), contact: [m.phone ? '+' + m.phone : '', m.email].filter(Boolean).join(' · '), ...badge(m.status === 'Respondida' ? 'Confirmada' : 'x'),
+          hasPhone: !!m.phone, hasEmail: !!m.email,
+          wa: 'https://wa.me/' + m.phone + '?text=' + encodeURIComponent('Hola ' + first + ', gracias por escribir a Benya Spa. Sobre tu consulta de ' + m.service + ': '),
+          mail: 'mailto:' + m.email + '?subject=' + encodeURIComponent('Tu consulta en Benya Spa') + '&body=' + encodeURIComponent('Hola ' + first + ',\n\nGracias por escribirnos. '),
+          markDone: () => this.updateSite(x => { x.messages = x.messages.map(y => y.id === m.id ? { ...y, status: 'Respondida' } : y); }, 'Marcada como respondida.'),
+          remove: () => { this.updateSite(x => { x.messages = x.messages.filter(y => y.id !== m.id); }, 'Consulta eliminada.'); this.setState({ selMsg: null }); } }; })(),
+        priceRows: PRICE_FIELDS.map(([k, label, sec]) => ({ label, sec, value: (s.priceDraft || s.site.prices)[k], changed: !!s.priceDraft && Number(s.priceDraft[k]) !== Number(s.site.prices[k]), onChange: e => { const v = e.target.value; this.setState(st => ({ priceDraft: { ...(st.priceDraft || st.site.prices), [k]: v } })); } })),
+        priceDirty: !!s.priceDraft,
+        savePrices: () => { const d = s.priceDraft; if (!d) return; if (Object.values(d).some(v => v === '' || isNaN(Number(v)) || Number(v) < 0)) return this.flash('Revisa los precios: deben ser números válidos.'); this.updateSite(x => { Object.keys(d).forEach(k => x.prices[k] = Number(d[k])); }, 'Precios publicados en la web.'); this.setState({ priceDraft: null }); },
+        discardPrices: () => this.setState({ priceDraft: null }),
+        resetPrices: () => { this.updateSite(x => { x.prices = { ...DEF_PRICES }; }, 'Precios originales restaurados.'); this.setState({ priceDraft: null }); },
+        contactGroups: CONTACT_GROUPS.map(([title, fields]) => ({ title, fields: fields.map(([k, label, hint, ph]) => ({ label, hint, ph, hasHint: !!hint, value: (s.contactDraft || s.site.contact)[k], onChange: e => { const v = e.target.value; this.setState(st => ({ contactDraft: { ...(st.contactDraft || st.site.contact), [k]: v } })); } })) })),
+        contactDirty: !!s.contactDraft,
+        ctHasMap: !!(s.contactDraft || s.site.contact).address, ctNoMap: !(s.contactDraft || s.site.contact).address,
+        ctMapSrc: 'https://www.google.com/maps?q=' + encodeURIComponent((s.contactDraft || s.site.contact).address + ' ' + ((s.contactDraft || s.site.contact).reference || '')) + '&output=embed',
+        saveContact: () => { const d = s.contactDraft; if (!d) return; if (String(d.wa1).replace(/\D/g, '').length < 9) return this.flash('El WhatsApp principal debe tener 9 dígitos.'); this.updateSite(x => { x.contact = { ...x.contact, ...d }; }, 'Datos de contacto publicados en la web.'); this.setState({ contactDraft: null }); },
+        discardContact: () => this.setState({ contactDraft: null }),
+        imgRows: IMG_FIELDS.map(([k, label]) => { const custom = s.site.imgs[k] !== DEF_IMGS[k]; return { label, src: s.site.imgs[k], custom, status: custom ? 'Imagen personalizada' : 'Imagen original', onFile: e => this.uploadImg(k, e), reset: () => this.updateSite(x => { x.imgs[k] = DEF_IMGS[k]; }, 'Imagen original restaurada.') }; })
+      });
+    }
+    return base;
+  }
+}
+</script>
+</body>
+</html>
