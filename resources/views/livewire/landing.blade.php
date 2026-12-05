@@ -14,18 +14,87 @@
 <div class="min-h-screen bg-benya-cream">
 
     {{-- 1. Header sticky --}}
-    <header class="sticky top-0 z-20 border-b border-benya-line-2 bg-benya-cream/90 backdrop-blur-[10px]">
-        <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-5 px-6 py-3.5">
+    @php
+        $navLinks = array_filter([
+            '#packs' => 'Packs reductores',
+            '#test' => '¿Cuál es para mí?',
+            '#facial' => $showChristmas ? 'Facial' : null,
+            '#makeup' => $showMakeup ? 'Maquillaje' : null,
+            '#club' => 'Club Benya',
+        ]);
+        $accountUrl = auth()->check() ? auth()->user()->homePath() : route('login');
+    @endphp
+    <header
+        x-data="{ open: false }"
+        x-on:keydown.escape.window="open = false"
+        x-on:resize.window="if (window.innerWidth >= 1024) open = false"
+        x-effect="document.documentElement.classList.toggle('overflow-hidden', open)"
+        class="sticky top-0 z-30 border-b border-benya-line-2 bg-benya-cream/90 backdrop-blur-[10px]"
+    >
+        <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3 lg:gap-5 lg:px-6 lg:py-3.5">
             <x-benya.logo href="#inicio" />
-            <nav class="flex flex-wrap gap-[22px] text-[14px] tracking-[0.02em]">
-                <a href="#packs" class="text-benya-ink">Packs reductores</a>
-                <a href="#test" class="text-benya-ink">¿Cuál es para mí?</a>
-                @if ($showChristmas)<a href="#facial" class="text-benya-ink">Facial</a>@endif
-                @if ($showMakeup)<a href="#makeup" class="text-benya-ink">Maquillaje</a>@endif
-                <a href="#club" class="text-benya-ink">Club Benya</a>
+
+            {{-- Escritorio --}}
+            <nav class="hidden items-center gap-[22px] text-[14px] tracking-[0.02em] lg:flex" aria-label="Principal">
+                @foreach ($navLinks as $href => $label)
+                    <a href="{{ $href }}" class="text-benya-ink transition-colors hover:text-benya-rose">{{ $label }}</a>
+                @endforeach
             </nav>
-            <a href="{{ auth()->check() ? auth()->user()->homePath() : route('login') }}" class="whitespace-nowrap text-[14px] font-medium text-benya-rose">Mi cuenta</a>
-            <a href="#reserva" class="whitespace-nowrap rounded-full bg-benya-rose px-[22px] py-[11px] text-[14px] font-medium tracking-[0.03em] text-white hover:bg-benya-rose-dark hover:text-white">Agenda tu cita</a>
+            <div class="hidden items-center gap-5 lg:flex">
+                <a href="{{ $accountUrl }}" class="whitespace-nowrap text-[14px] font-medium text-benya-rose">Mi cuenta</a>
+                <a href="#reserva" class="whitespace-nowrap rounded-full bg-benya-rose px-[22px] py-[11px] text-[14px] font-medium tracking-[0.03em] text-white hover:bg-benya-rose-dark hover:text-white">Agenda tu cita</a>
+            </div>
+
+            {{-- Móvil: CTA compacto + botón de menú --}}
+            <div class="flex items-center gap-2 lg:hidden">
+                <a href="#reserva" x-on:click="open = false" class="hidden whitespace-nowrap rounded-full bg-benya-rose px-4 py-2.5 min-[400px]:inline-block text-[13px] font-medium tracking-[0.03em] text-white hover:bg-benya-rose-dark hover:text-white">Agenda tu cita</a>
+                <button
+                    type="button"
+                    x-on:click="open = !open"
+                    x-bind:aria-expanded="open"
+                    aria-controls="menu-movil"
+                    class="relative flex size-11 cursor-pointer items-center justify-center rounded-full border border-benya-line bg-white text-benya-cocoa"
+                >
+                    <span class="sr-only" x-text="open ? 'Cerrar menú' : 'Abrir menú'">Abrir menú</span>
+                    <span aria-hidden="true" class="absolute h-[1.5px] w-[18px] rounded bg-current transition-transform duration-300" x-bind:class="open ? 'rotate-45' : '-translate-y-[6px]'"></span>
+                    <span aria-hidden="true" class="absolute h-[1.5px] w-[18px] rounded bg-current transition-opacity duration-200" x-bind:class="open && 'opacity-0'"></span>
+                    <span aria-hidden="true" class="absolute h-[1.5px] w-[18px] rounded bg-current transition-transform duration-300" x-bind:class="open ? '-rotate-45' : 'translate-y-[6px]'"></span>
+                </button>
+            </div>
+        </div>
+
+        {{-- Panel móvil --}}
+        <div
+            id="menu-movil"
+            x-cloak
+            x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            class="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto border-t border-benya-line-2 bg-benya-cream lg:hidden"
+        >
+            <nav class="mx-auto flex max-w-[560px] flex-col px-5 pt-2 pb-8" aria-label="Menú móvil">
+                @foreach ($navLinks as $href => $label)
+                    <a href="{{ $href }}" x-on:click="open = false" class="group flex items-center justify-between border-b border-benya-line-2 py-[18px] font-display text-[26px] leading-none text-benya-cocoa">
+                        {{ $label }}
+                        <svg class="size-5 text-benya-rose transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                @endforeach
+
+                <div class="mt-7 flex flex-col gap-3">
+                    <a href="#reserva" x-on:click="open = false" class="rounded-full bg-benya-rose px-6 py-4 text-center text-[15px] font-medium tracking-[0.03em] text-white hover:bg-benya-rose-dark hover:text-white">Agenda tu cita</a>
+                    <a href="{{ $accountUrl }}" class="rounded-full border border-benya-rose px-6 py-[15px] text-center text-[15px] font-medium text-benya-rose">{{ auth()->check() ? 'Mi cuenta' : 'Ingresar a mi cuenta' }}</a>
+                    @if ($wa1Link)
+                        <a href="{{ $wa1Link }}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-6 py-3 text-[14px] text-benya-muted">
+                            <span class="size-2 rounded-full bg-benya-whatsapp"></span>
+                            Escríbenos al WhatsApp{{ $wa1 ? ' · '.Phone::format($wa1) : '' }}
+                        </a>
+                    @endif
+                </div>
+            </nav>
         </div>
     </header>
 
