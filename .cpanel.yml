@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export APP=/home/trepstom/benjaspa.trepstom.com
+    - export PHP=$( [ -x /opt/cpanel/ea-php85/root/usr/bin/php ] && echo /opt/cpanel/ea-php85/root/usr/bin/php || echo /opt/alt/php85/usr/bin/php )
+    - cd $APP && $PHP -v > $APP/storage/logs/deploy.log 2>&1
+    - cd $APP && $PHP /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction >> $APP/storage/logs/deploy.log 2>&1
+    - cd $APP && $PHP artisan migrate --force >> $APP/storage/logs/deploy.log 2>&1
+    - cd $APP && ($PHP artisan storage:link >> $APP/storage/logs/deploy.log 2>&1 || true)
+    - cd $APP && $PHP artisan optimize >> $APP/storage/logs/deploy.log 2>&1
