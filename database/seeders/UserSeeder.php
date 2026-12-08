@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::query()->updateOrCreate(['email' => 'spa@benyaspa.pe'], [
-            'name' => 'Personal Benya Spa',
+            'name' => 'Personal Benja Spa',
             'password' => 'admin123',
             'role' => Role::Admin,
             'phone' => '51949836018',
@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
         ]);
 
         User::query()->updateOrCreate(['email' => 'recepcion@benyaspa.pe'], [
-            'name' => 'Recepción Benya Spa',
+            'name' => 'Recepción Benja Spa',
             'password' => 'staff123',
             'role' => Role::Staff,
             'email_verified_at' => now(),
@@ -52,7 +52,7 @@ class UserSeeder extends Seeder
         }
         $this->receipt($maria, $series, 124, 21, 'Liporeductor Intensivo · 10 sesiones', 299, PaymentMethod::Yape);
         $this->receipt($maria, $series, 133, 7, 'Facial Glow', 129, PaymentMethod::Plin);
-        Coupon::query()->create(['user_id' => $maria->id, 'code' => 'BENYA10', 'description' => '10% en tu primera cita', 'discount_type' => 'percent', 'value' => 10, 'used_at' => today()->subDays(21)]);
+        Coupon::query()->create(['user_id' => $maria->id, 'code' => 'BENJA10', 'description' => '10% en tu primera cita', 'discount_type' => 'percent', 'value' => 10, 'used_at' => today()->subDays(21)]);
         Coupon::query()->create(['user_id' => $maria->id, 'code' => 'AMIGA-LUCIA', 'description' => '1 sesión extra por referir a Lucía', 'discount_type' => 'session', 'value' => 1]);
         GiftCard::query()->create(['code' => 'GC-2048', 'amount' => 100, 'purchaser_name' => 'Ana', 'recipient_user_id' => $maria->id]);
 
@@ -63,14 +63,14 @@ class UserSeeder extends Seeder
         ClientPackage::query()->create(['user_id' => $rosa->id, 'service_id' => $s['pack3'], 'total_sessions' => 7, 'used_sessions' => 2, 'price_paid' => 380, 'purchased_at' => today()->subDays(5)]);
         $this->appointment($rosa, $s['pack3'], 1, '16:00', AppointmentStatus::Pending);
         $this->receipt($rosa, $series, 137, 5, 'Pack Reductor 03 · 7 sesiones', 380, PaymentMethod::Cash);
-        Coupon::query()->create(['user_id' => $rosa->id, 'code' => 'BENYA10', 'description' => '10% en tu primera cita', 'discount_type' => 'percent', 'value' => 10, 'used_at' => today()->subDays(5)]);
+        Coupon::query()->create(['user_id' => $rosa->id, 'code' => 'BENJA10', 'description' => '10% en tu primera cita', 'discount_type' => 'percent', 'value' => 10, 'used_at' => today()->subDays(5)]);
 
         // Carla Mendoza — sin paquete, cita de maquillaje por confirmar.
         $carla = $this->client('Carla Mendoza', 'carla@correo.com', '51998877665', [
             'stamps' => 0, 'referral_code' => 'CARLA-T4P', 'reminders_enabled' => false,
         ]);
         $this->appointment($carla, $s['makeup2'], 15, '15:00', AppointmentStatus::Pending);
-        Coupon::query()->create(['user_id' => $carla->id, 'code' => 'BENYA10', 'description' => '10% en tu primera cita', 'discount_type' => 'percent', 'value' => 10]);
+        Coupon::query()->create(['user_id' => $carla->id, 'code' => 'BENJA10', 'description' => '10% en tu primera cita', 'discount_type' => 'percent', 'value' => 10]);
 
         // Consultas de ejemplo.
         Inquiry::query()->create([

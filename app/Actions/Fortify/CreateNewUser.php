@@ -18,7 +18,7 @@ class CreateNewUser implements CreatesNewUsers
     public function __construct(private ClientOnboarding $onboarding) {}
 
     /**
-     * Registra una clienta: usuario + perfil Club Benya + código de referido + cupón BENYA10.
+     * Registra una clienta: usuario + perfil Club Benja + código de referido + cupón BENJA10.
      *
      * @param  array<string, string>  $input
      *

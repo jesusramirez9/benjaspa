@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Recibo {{ $receipt->number }} — Benya Spa</title>
+    <title>Recibo {{ $receipt->number }} — Benja Spa</title>
     <style>
         @page { margin: 36px 40px; }
         body { font-family: DejaVu Sans, sans-serif; color: #4a2b25; font-size: 12px; }
@@ -24,7 +24,7 @@
 <body>
     <table class="head">
         <tr>
-            <td><div class="brand">BENYA SPA</div><div class="sub">Estética, belleza y salud</div></td>
+            <td><div class="brand">BENJA SPA</div><div class="sub">Estética, belleza y salud</div></td>
             <td class="num">{{ $receipt->number }}</td>
         </tr>
     </table>
@@ -42,6 +42,6 @@
         <tr><td>Total</td><td class="amount">{{ Fmt::money($receipt->amount) }}</td></tr>
     </table>
 
-    <div class="foot">#BenyaSpaPiensaEnTi · Gracias por tu preferencia</div>
+    <div class="foot">#BenjaSpaPiensaEnTi · Gracias por tu preferencia</div>
 </body>
 </html>

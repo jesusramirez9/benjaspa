@@ -35,5 +35,5 @@ it('arma el mensaje del recordatorio', function () {
     $appointment->user->update(['name' => 'María López']);
 
     expect($appointment->fresh()->reminderText())
-        ->toBe('Hola María, te recordamos tu sesión en Benya Spa el miércoles 9 de diciembre a las 10:00 (Liporeductor Intensivo). Responde SÍ para confirmar. #BenyaSpaPiensaEnTi');
+        ->toBe('Hola María, te recordamos tu sesión en Benja Spa el miércoles 9 de diciembre a las 10:00 (Liporeductor Intensivo). Responde SÍ para confirmar. #BenjaSpaPiensaEnTi');
 });

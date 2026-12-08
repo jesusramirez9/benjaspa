@@ -19,7 +19,12 @@ class ContactSettings extends Component
 {
     use ValidatesWithFormRequest;
 
-    public const TEXT_FIELDS = ['whatsapp_primary', 'whatsapp_secondary', 'phone', 'address', 'address_reference', 'hours_weekdays', 'hours_saturday', 'hours_sunday'];
+    public const TEXT_FIELDS = [
+        'whatsapp_primary', 'whatsapp_secondary', 'phone', 'address', 'address_reference',
+        'hours_weekdays', 'hours_saturday', 'hours_sunday',
+        'instagram_url', 'facebook_url', 'tiktok_url',
+        'business_name', 'ruc', 'legal_email',
+    ];
 
     public const TOGGLES = ['show_christmas_promo', 'show_makeup', 'show_welcome_popup'];
 
@@ -95,6 +100,16 @@ class ContactSettings extends Component
                     ['hours_weekdays', 'Lunes a viernes', '', '9:00 a. m. – 8:00 p. m.'],
                     ['hours_saturday', 'Sábado', '', '9:00 a. m. – 6:00 p. m.'],
                     ['hours_sunday', 'Domingo', '', 'Con cita previa'],
+                ],
+                'Redes sociales' => [
+                    ['instagram_url', 'Instagram', 'Enlace completo. Si lo dejas vacío no aparece en la web', 'https://www.instagram.com/benjaspa'],
+                    ['facebook_url', 'Facebook', 'Opcional', 'https://www.facebook.com/benjaspa'],
+                    ['tiktok_url', 'TikTok', 'Opcional', 'https://www.tiktok.com/@benjaspa'],
+                ],
+                'Datos legales' => [
+                    ['business_name', 'Razón social', 'Aparece en el Libro de Reclamaciones, la Política de privacidad y el pie de página', 'Benja Spa E.I.R.L.'],
+                    ['ruc', 'RUC', '11 dígitos', '20XXXXXXXXX'],
+                    ['legal_email', 'Correo para reclamos y datos personales', 'Aquí llegan las copias de los reclamos y las solicitudes de privacidad', 'reclamos@benjaspa.pe'],
                 ],
             ],
             'toggles' => [

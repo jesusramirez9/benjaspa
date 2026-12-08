@@ -114,7 +114,29 @@ class SiteSettings
             return Storage::disk('public')->url($path);
         }
 
-        return asset(config("benya.images.$slot.default", 'img/lipo.png'));
+        return asset(config("benya.images.$slot.default", 'img/lipo.webp'));
+    }
+
+    /**
+     * Redes sociales configuradas (nombre => URL).
+     *
+     * @return array<string, string>
+     */
+    public static function socials(): array
+    {
+        return array_filter([
+            'Instagram' => self::get('instagram_url'),
+            'Facebook' => self::get('facebook_url'),
+            'TikTok' => self::get('tiktok_url'),
+        ]);
+    }
+
+    /**
+     * Razón social a mostrar en documentos legales.
+     */
+    public static function businessName(): string
+    {
+        return self::get('business_name', 'Benja Spa');
     }
 
     public static function whatsapp(): string

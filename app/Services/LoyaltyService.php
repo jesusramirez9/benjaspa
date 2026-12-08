@@ -13,7 +13,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Reglas de Club Benya: sellos, sesión de regalo, consumo de paquetes,
+ * Reglas de Club Benja: sellos, sesión de regalo, consumo de paquetes,
  * recibos, medidas y cierre de la cita del día.
  */
 class LoyaltyService
@@ -39,7 +39,7 @@ class LoyaltyService
 
                 $this->receipts->issue(
                     $client,
-                    $service->name.' · Sesión de regalo Club Benya',
+                    $service->name.' · Sesión de regalo Club Benja',
                     0,
                     PaymentMethod::Club,
                 );

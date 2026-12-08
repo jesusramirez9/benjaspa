@@ -21,6 +21,8 @@ class WelcomeCouponModal extends Component
 
     public string $phone = '';
 
+    public bool $accepts_privacy = false;
+
     public bool $sent = false;
 
     public function mount(): void
@@ -50,7 +52,7 @@ class WelcomeCouponModal extends Component
 
         return view('livewire.landing.welcome-coupon-modal', [
             'code' => $code,
-            'couponLink' => WhatsAppLink::spa('Hola Benya Spa, soy '.(trim($this->name) ?: 'nueva clienta').' ('.(Phone::format($this->phone) ?: '-')."). Quiero usar mi cupón {$code} en mi primera cita."),
+            'couponLink' => WhatsAppLink::spa('Hola Benja Spa, soy '.(trim($this->name) ?: 'nueva clienta').' ('.(Phone::format($this->phone) ?: '-')."). Quiero usar mi cupón {$code} en mi primera cita."),
         ]);
     }
 }

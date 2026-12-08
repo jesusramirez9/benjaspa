@@ -42,7 +42,7 @@
     @else
         <form method="POST" action="{{ route('register') }}" class="flex flex-col gap-[22px]">
             @csrf
-            <h2 class="m-0 font-display text-[40px] font-medium text-benya-cocoa">Únete a Club Benya</h2>
+            <h2 class="m-0 font-display text-[40px] font-medium text-benya-cocoa">Únete a Club Benja</h2>
 
             <x-benya.input label="Nombre y apellido" name="name" :value="old('name')" surface="white" required autocomplete="name" />
 
@@ -56,7 +56,7 @@
             <x-benya.input label="Código de referido (opcional)" name="referral_code" :value="old('referral_code', request('ref'))" placeholder="NOMBRE-XXX" surface="white" class="uppercase" />
 
             <x-benya.button type="submit" size="lg">Crear mi cuenta</x-benya.button>
-            <span class="text-center text-[13px] text-benya-muted-2">Al registrarte recibes el cupón BENYA10 para tu primera cita.</span>
+            <span class="text-center text-[13px] text-benya-muted-2">Al registrarte recibes el cupón BENJA10 para tu primera cita.</span>
 
             @include('auth._errors')
         </form>

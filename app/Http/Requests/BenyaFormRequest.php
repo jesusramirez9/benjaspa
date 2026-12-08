@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Base de los Form Requests de Benya Spa: reglas y mensajes reutilizables
+ * Base de los Form Requests de Benja Spa: reglas y mensajes reutilizables
  * también desde componentes Livewire (ver ValidatesWithFormRequest).
  */
 abstract class BenyaFormRequest extends FormRequest

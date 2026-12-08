@@ -5,7 +5,8 @@
         $items = [
             ['label' => 'Agenda', 'route' => 'panel.agenda'],
             ['label' => 'Clientas', 'route' => 'panel.clients'],
-            ['label' => 'Consultas', 'route' => 'panel.inquiries', 'counter' => \App\Models\Inquiry::query()->where('status', \App\Enums\InquiryStatus::New)->count()],
+            ['label' => 'Consultas', 'route' => 'panel.inquiries', 'counter' => \App\Models\Inquiry::query()->where('status', \App\Enums\InquiryStatus::New)->count(), 'event' => 'inquiries-changed'],
+            ['label' => 'Reclamaciones', 'route' => 'panel.complaints', 'counter' => \App\Models\Complaint::query()->where('status', \App\Enums\ComplaintStatus::Pending)->count(), 'event' => 'complaints-changed'],
         ];
 
         if ($user->isAdmin()) {
@@ -25,7 +26,7 @@
             ['label' => 'Cuidados', 'route' => 'client.care'],
         ];
 
-        $roleLabel = 'Club Benya';
+        $roleLabel = 'Club Benja';
     }
 
     $items = array_map(fn ($i) => [...$i, 'href' => route($i['route']), 'active' => request()->routeIs($i['route'])], $items);
@@ -33,7 +34,7 @@
 <!DOCTYPE html>
 <html lang="es-PE">
 <head>
-    @include('partials.head', ['title' => ($title ?? 'Mi cuenta').' — Benya Spa'])
+    @include('partials.head', ['title' => ($title ?? 'Mi cuenta').' — Benja Spa', 'noindex' => true])
     @livewireStyles
 </head>
 <body class="min-h-screen bg-benya-cream font-sans text-benya-ink antialiased">

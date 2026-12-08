@@ -22,6 +22,7 @@ class StoreInquiryRequest extends BenyaFormRequest
             'email' => ['nullable', 'required_without:phone', 'email', 'max:255'],
             'service' => ['required', 'string', 'max:120'],
             'message' => ['required', 'string', 'max:2000'],
+            'accepts_privacy' => ['accepted'],
         ];
     }
 
@@ -32,6 +33,7 @@ class StoreInquiryRequest extends BenyaFormRequest
     {
         return [
             'name.required' => 'Completa tu nombre, un WhatsApp o correo y tu mensaje.',
+            'accepts_privacy.accepted' => 'Debes aceptar la Política de privacidad.',
             'phone.required_without' => 'Completa tu nombre, un WhatsApp o correo y tu mensaje.',
             'email.required_without' => 'Completa tu nombre, un WhatsApp o correo y tu mensaje.',
             'message.required' => 'Completa tu nombre, un WhatsApp o correo y tu mensaje.',

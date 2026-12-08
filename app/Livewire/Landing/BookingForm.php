@@ -29,6 +29,8 @@ class BookingForm extends Component
 
     public string $phone = '';
 
+    public bool $accepts_privacy = false;
+
     public ?string $waLink = null;
 
     public function mount(): void
@@ -67,7 +69,7 @@ class BookingForm extends Component
             'status' => AppointmentStatus::Pending,
         ]);
 
-        $message = "Hola Benya Spa, quiero reservar una cita.\n"
+        $message = "Hola Benja Spa, quiero reservar una cita.\n"
             ."Tratamiento: {$service->label}\n"
             .'Fecha: '.Carbon::parse($this->date)->format('d/m/Y')."\n"
             ."Hora: {$this->time}\n"

@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\BeforeAfter;
 use App\Models\Testimonial;
+use App\Support\Seo;
 use App\Support\SiteSettings;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Config;
@@ -12,7 +13,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::site')]
-#[Title('Benya Spa — Estética, Belleza y Salud')]
+#[Title('Benja Spa — Estética, Belleza y Salud')]
 class Landing extends Component
 {
     public function render(): View
@@ -29,6 +30,8 @@ class Landing extends Component
             'mapSrc' => SiteSettings::mapSrc(),
             'testimonials' => Testimonial::query()->where('is_published', true)->orderBy('sort')->get(),
             'beforeAfters' => BeforeAfter::query()->where('is_published', true)->orderBy('sort')->get(),
+        ])->layoutData([
+            'jsonLd' => Seo::localBusiness(),
         ]);
     }
 }

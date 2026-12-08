@@ -25,6 +25,12 @@ class UpdateContactSettingsRequest extends BenyaFormRequest
             'form.hours_weekdays' => ['nullable', 'string', 'max:80'],
             'form.hours_saturday' => ['nullable', 'string', 'max:80'],
             'form.hours_sunday' => ['nullable', 'string', 'max:80'],
+            'form.instagram_url' => ['nullable', 'url:https', 'max:255'],
+            'form.facebook_url' => ['nullable', 'url:https', 'max:255'],
+            'form.tiktok_url' => ['nullable', 'url:https', 'max:255'],
+            'form.business_name' => ['nullable', 'string', 'max:160'],
+            'form.ruc' => ['nullable', 'regex:/^(10|15|16|17|20)\d{9}$/'],
+            'form.legal_email' => ['nullable', 'email', 'max:255'],
             'form.show_christmas_promo' => ['boolean'],
             'form.show_makeup' => ['boolean'],
             'form.show_welcome_popup' => ['boolean'],
@@ -39,6 +45,10 @@ class UpdateContactSettingsRequest extends BenyaFormRequest
         return [
             'form.whatsapp_primary.required' => 'El WhatsApp principal es obligatorio.',
             'form.phone.regex' => 'El teléfono fijo solo debe tener números.',
+            'form.instagram_url.url' => 'Pega el enlace completo de Instagram (empieza con https://).',
+            'form.facebook_url.url' => 'Pega el enlace completo de Facebook (empieza con https://).',
+            'form.tiktok_url.url' => 'Pega el enlace completo de TikTok (empieza con https://).',
+            'form.ruc.regex' => 'El RUC debe tener 11 dígitos y empezar con 10, 15, 16, 17 o 20.',
         ];
     }
 
@@ -56,6 +66,8 @@ class UpdateContactSettingsRequest extends BenyaFormRequest
             'form.hours_weekdays' => 'horario de lunes a viernes',
             'form.hours_saturday' => 'horario del sábado',
             'form.hours_sunday' => 'horario del domingo',
+            'form.business_name' => 'razón social',
+            'form.legal_email' => 'correo para reclamos',
         ];
     }
 }

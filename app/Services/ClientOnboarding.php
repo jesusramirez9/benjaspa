@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Alta de clientas en Club Benya: perfil, código de referido, cupón de bienvenida y referidos.
+ * Alta de clientas en Club Benja: perfil, código de referido, cupón de bienvenida y referidos.
  */
 class ClientOnboarding
 {
@@ -69,7 +69,7 @@ class ClientOnboarding
      */
     public function generateReferralCode(string $name): string
     {
-        $base = $this->slugName($name) ?: 'BENYA';
+        $base = $this->slugName($name) ?: 'BENJA';
 
         do {
             $code = $base.'-'.Str::upper(Str::random(3));

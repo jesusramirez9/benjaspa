@@ -35,7 +35,7 @@
             @forelse ($giftCards as $gift)
                 <div class="flex items-end justify-between gap-3 rounded-2xl bg-gradient-to-br from-benya-rose-light to-benya-rose-dark px-[22px] py-5 text-white">
                     <div class="flex flex-col gap-1">
-                        <span class="text-[12px] tracking-[0.24em]">BENYA SPA</span>
+                        <span class="text-[12px] tracking-[0.24em]">BENJA SPA</span>
                         <span class="text-[13px] text-benya-on-rose">{{ $gift->purchaser_name ? 'Regalo de '.$gift->purchaser_name : 'Gift card' }} · {{ $gift->code }}</span>
                     </div>
                     <span class="font-display text-[36px] font-semibold leading-none text-benya-gold-pale">{{ $gift->amount ? Fmt::money($gift->amount) : $gift->service?->name }}</span>

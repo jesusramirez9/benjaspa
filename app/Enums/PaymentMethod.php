@@ -17,7 +17,7 @@ enum PaymentMethod: string
             self::Plin => 'Plin',
             self::Cash => 'Efectivo',
             self::Card => 'Tarjeta',
-            self::Club => 'Club Benya',
+            self::Club => 'Club Benja',
         };
     }
 }

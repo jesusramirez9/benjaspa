@@ -19,6 +19,7 @@ class StoreLeadRequest extends BenyaFormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', new PeruMobile],
+            'accepts_privacy' => ['accepted'],
         ];
     }
 
@@ -29,6 +30,7 @@ class StoreLeadRequest extends BenyaFormRequest
     {
         return [
             'name.required' => 'Escribe tu nombre.',
+            'accepts_privacy.accepted' => 'Debes aceptar la Política de privacidad.',
             'phone.required' => 'Escribe tu número de WhatsApp.',
         ];
     }

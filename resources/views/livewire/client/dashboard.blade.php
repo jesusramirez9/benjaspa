@@ -1,7 +1,7 @@
 @use('App\Support\Fmt')
 <div>
     <div class="mb-7 flex flex-col gap-1.5">
-        <x-benya.eyebrow portal>Club Benya</x-benya.eyebrow>
+        <x-benya.eyebrow portal>Club Benja</x-benya.eyebrow>
         <h1 class="m-0 font-display text-[40px] font-medium text-benya-cocoa md:text-[48px]">Hola, {{ $client->firstName() }}</h1>
     </div>
 

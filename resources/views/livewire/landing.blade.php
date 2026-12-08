@@ -20,7 +20,7 @@
             '#test' => '¿Cuál es para mí?',
             '#facial' => $showChristmas ? 'Facial' : null,
             '#makeup' => $showMakeup ? 'Maquillaje' : null,
-            '#club' => 'Club Benya',
+            '#club' => 'Club Benja',
         ]);
         $accountUrl = auth()->check() ? auth()->user()->homePath() : route('login');
     @endphp
@@ -121,7 +121,7 @@
         </div>
         <div class="relative">
             <div class="arch-top aspect-[4/5] overflow-hidden bg-benya-blush-3 shadow-hero">
-                <img src="{{ $images['hero'] }}" alt="Tratamiento liporeductor" class="block size-full object-cover object-[35%_50%]">
+                <img fetchpriority="high" decoding="async" src="{{ $images['hero'] }}" alt="Tratamiento liporeductor" class="block size-full object-cover object-[35%_50%]">
             </div>
             <div class="absolute bottom-9 -left-3.5 flex flex-col gap-0.5 rounded-[18px] bg-white px-5 py-4 shadow-float">
                 <span class="text-[11px] uppercase tracking-[0.2em] text-benya-gold">Tecnología</span>
@@ -152,7 +152,7 @@
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] gap-7">
             @if ($carboxi = $svc['carboxi'] ?? null)
                 <article class="grid grid-cols-1 overflow-hidden rounded-[28px] border border-benya-line bg-white sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-                    <div class="min-h-[220px] bg-benya-blush-3"><img src="{{ $images['carboxi'] }}" alt="Carboxiterapia corporal" class="block size-full object-cover"></div>
+                    <div class="min-h-[220px] bg-benya-blush-3"><img loading="lazy" decoding="async" src="{{ $images['carboxi'] }}" alt="Carboxiterapia corporal" class="block size-full object-cover"></div>
                     <div class="flex flex-col gap-[18px] px-7 py-8">
                         <div class="flex flex-col gap-0.5">
                             <h3 class="m-0 font-display text-[34px] font-semibold leading-[1.05] text-benya-cocoa">{{ $carboxi['title'] }}</h3>
@@ -180,7 +180,7 @@
 
             @if ($lipo = $svc['lipo'] ?? null)
                 <article class="flex flex-col overflow-hidden rounded-[28px] bg-benya-cocoa text-[#f6e9e4]">
-                    <div class="aspect-[16/7] bg-[#5a3630]"><img src="{{ $images['lipo'] }}" alt="Liporeductor intensivo" class="block size-full object-cover"></div>
+                    <div class="aspect-[16/7] bg-[#5a3630]"><img loading="lazy" decoding="async" src="{{ $images['lipo'] }}" alt="Liporeductor intensivo" class="block size-full object-cover"></div>
                     <div class="flex flex-1 flex-col gap-[18px] px-[30px] pt-[30px] pb-8">
                         <div class="flex flex-wrap items-start justify-between gap-3.5">
                             <h3 class="m-0 font-display text-[34px] font-semibold leading-[1.05] text-white">{{ $lipo['name'] }}</h3>
@@ -218,7 +218,7 @@
             @foreach ($packs as $i => $pack)
                 <article class="flex flex-col overflow-hidden rounded-[24px] border border-benya-line bg-white transition-shadow hover:shadow-pack">
                     <div class="relative aspect-[3/2] bg-benya-blush-3">
-                        <img src="{{ $images[$pack['key']] ?? $images['hero'] }}" alt="{{ $pack['title'] }}" class="block size-full object-cover">
+                        <img loading="lazy" decoding="async" src="{{ $images[$pack['key']] ?? $images['hero'] }}" alt="{{ $pack['title'] }}" class="block size-full object-cover">
                         <span class="absolute top-3.5 left-3.5 flex size-[42px] items-center justify-center rounded-full bg-benya-rose font-display text-[20px] font-semibold text-white">{{ sprintf('%02d', $i + 1) }}</span>
                     </div>
                     <div class="flex flex-1 flex-col gap-3.5 px-[22px] pt-[22px] pb-6">
@@ -256,7 +256,7 @@
                         <div class="grid aspect-[4/3] min-w-0 grid-cols-2 gap-1.5">
                             @foreach (['before_path' => 'Foto ANTES', 'after_path' => 'Foto DESPUÉS'] as $field => $placeholder)
                                 @if ($ba->{$field})
-                                    <img src="{{ Storage::disk('public')->url($ba->{$field}) }}" alt="{{ $placeholder }} · {{ $ba->title }}" class="size-full min-w-0 rounded-[18px] object-cover">
+                                    <img loading="lazy" decoding="async" src="{{ Storage::disk('public')->url($ba->{$field}) }}" alt="{{ $placeholder }} · {{ $ba->title }}" class="size-full min-w-0 rounded-[18px] object-cover">
                                 @else
                                     <div class="placeholder-stripes flex size-full min-w-0 items-center justify-center rounded-[18px]">
                                         <span class="rounded-lg bg-benya-cream px-2.5 py-1.5 font-mono text-[12px] text-benya-muted-3">{{ $placeholder }}</span>
@@ -295,7 +295,7 @@
                         <x-benya.button :href="WhatsAppLink::to($wa1, 'Hola, quiero agendar el Facial Glow Navideño')" target="_blank" rel="noopener" class="!px-[26px] !py-3.5 !text-[15px]">Agenda con anticipación</x-benya.button>
                     </div>
                 </div>
-                <div class="min-h-[420px] bg-[#ead0c8]"><img src="{{ $images['facial'] }}" alt="Facial Glow" class="block size-full object-cover object-[center_30%]"></div>
+                <div class="min-h-[420px] bg-[#ead0c8]"><img loading="lazy" decoding="async" src="{{ $images['facial'] }}" alt="Facial Glow" class="block size-full object-cover object-[center_30%]"></div>
             </div>
         </section>
     @endif
@@ -304,7 +304,7 @@
     @if ($showMakeup)
         <section id="makeup" class="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-center gap-14 px-6 pt-20 pb-10">
             <div class="arch-bottom aspect-[4/5] w-full max-w-[480px] justify-self-center overflow-hidden bg-benya-blush-3">
-                <img src="{{ $images['makeup'] }}" alt="Maquillaje de promoción" class="block size-full object-cover object-[center_20%]">
+                <img loading="lazy" decoding="async" src="{{ $images['makeup'] }}" alt="Maquillaje de promoción" class="block size-full object-cover object-[center_20%]">
             </div>
             <div class="flex flex-col gap-6">
                 <div class="flex flex-col gap-3">
@@ -328,10 +328,10 @@
         </section>
     @endif
 
-    {{-- 10. Club Benya + Gift card --}}
+    {{-- 10. Club Benja + Gift card --}}
     <section id="club" class="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-7 px-6 pt-20 pb-10">
         <div class="flex flex-col gap-[22px] rounded-[32px] bg-benya-cocoa px-8 py-12 text-[#f6e9e4] sm:px-11">
-            <x-benya.eyebrow tone="light">Club Benya</x-benya.eyebrow>
+            <x-benya.eyebrow tone="light">Club Benja</x-benya.eyebrow>
             <h2 class="m-0 font-display text-[clamp(36px,4vw,48px)] font-medium leading-[1.05] text-white">Mientras más vuelves, <em class="text-benya-gold-light">más ganas</em></h2>
             <p class="m-0 text-[15px] leading-[1.6] text-benya-on-dark">Cada sesión suma un sello en tu tarjeta. Al completar 9, tu 10.ª sesión es de regalo.</p>
             <x-benya.stamp-card :stamps="3" class="max-w-[400px]" />
@@ -348,7 +348,7 @@
             <h2 class="m-0 font-display text-[clamp(36px,4vw,48px)] font-medium leading-[1.05] text-benya-cocoa">Regala un momento <em class="text-benya-rose">para ella</em></h2>
             <div class="flex aspect-[1.7] w-full max-w-[380px] flex-col justify-between rounded-[20px] bg-gradient-to-br from-benya-rose-light to-benya-rose-dark px-[26px] py-6 text-white shadow-gift">
                 <div class="flex items-start justify-between">
-                    <span class="text-[15px] tracking-[0.28em]">BENYA SPA</span>
+                    <span class="text-[15px] tracking-[0.28em]">BENJA SPA</span>
                     <span class="text-[11px] uppercase tracking-[0.2em] text-benya-gold-pale">Gift card</span>
                 </div>
                 <span class="font-display text-[52px] font-semibold leading-none text-benya-gold-pale" x-text="gifts[gift]">{{ $gifts[1] }}</span>
@@ -360,7 +360,7 @@
                         x-bind:class="gift === i ? 'bg-benya-rose text-white' : 'bg-transparent text-benya-rose'"></button>
                 </template>
             </div>
-            <a x-bind:href="wa + '?text=' + encodeURIComponent('Hola Benya Spa, quiero regalar una Gift Card de ' + gifts[gift] + '.')" target="_blank" rel="noopener"
+            <a x-bind:href="wa + '?text=' + encodeURIComponent('Hola Benja Spa, quiero regalar una Gift Card de ' + gifts[gift] + '.')" target="_blank" rel="noopener"
                class="self-start rounded-full bg-benya-rose px-6 py-[13px] text-[14px] font-medium text-white hover:bg-benya-rose-dark hover:text-white">Regalar por WhatsApp</a>
         </div>
     </section>
@@ -379,7 +379,7 @@
                         <blockquote class="m-0 font-display text-[22px] italic leading-[1.35] text-benya-cocoa">“{{ $t->quote }}”</blockquote>
                         <figcaption class="mt-auto flex items-center gap-3">
                             @if ($t->photo_path)
-                                <img src="{{ Storage::disk('public')->url($t->photo_path) }}" alt="{{ $t->client_name }}" class="size-11 rounded-full object-cover">
+                                <img loading="lazy" decoding="async" src="{{ Storage::disk('public')->url($t->photo_path) }}" alt="{{ $t->client_name }}" class="size-11 rounded-full object-cover">
                             @else
                                 <span class="placeholder-stripes size-11 shrink-0 rounded-full"></span>
                             @endif
@@ -410,7 +410,7 @@
     <section id="ubicacion" class="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-7 px-6 pt-20">
         @if ($mapSrc)
             <div class="relative min-h-[340px] overflow-hidden rounded-[28px] bg-benya-blush-3">
-                <iframe src="{{ $mapSrc }}" title="Mapa Benya Spa" loading="lazy" class="absolute inset-0 size-full border-0"></iframe>
+                <iframe src="{{ $mapSrc }}" title="Mapa Benja Spa" loading="lazy" class="absolute inset-0 size-full border-0"></iframe>
             </div>
         @else
             <div class="placeholder-stripes flex min-h-[320px] items-center justify-center overflow-hidden rounded-[28px]">
@@ -449,7 +449,7 @@
     <section id="contacto" class="px-6 pt-20">
         <div class="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-10 rounded-[36px] bg-benya-rose px-8 py-16 text-white sm:px-12">
             <div class="flex flex-col gap-4">
-                <x-benya.eyebrow tone="pale">#BenyaSpaPiensaEnTi</x-benya.eyebrow>
+                <x-benya.eyebrow tone="pale">#BenjaSpaPiensaEnTi</x-benya.eyebrow>
                 <h2 class="m-0 font-display text-[clamp(38px,4.5vw,56px)] font-medium leading-[1.05] text-white">Agenda tu cita hoy</h2>
                 <p class="m-0 max-w-[420px] text-[16px] font-light leading-[1.6] text-benya-on-rose">Escríbenos por WhatsApp o llámanos y te ayudamos a elegir el tratamiento ideal para ti.</p>
             </div>
@@ -471,17 +471,7 @@
     </section>
 
     {{-- 17. Footer --}}
-    <footer class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-5 px-6 pt-12 pb-10 text-[13px] text-benya-muted-3">
-        <div class="flex flex-col gap-1">
-            <span class="text-[16px] tracking-[0.28em] text-benya-ink">BENYA SPA</span>
-            <span>Estética, belleza y salud</span>
-        </div>
-        <div class="flex flex-wrap gap-[22px]">
-            <a href="#" class="text-benya-muted-3">Facebook</a>
-            <a href="#" class="text-benya-muted-3">Instagram</a>
-            <span>© {{ now()->year }} Benya Spa</span>
-        </div>
-    </footer>
+    @include('partials.site-footer')
 
     {{-- Botón flotante WhatsApp --}}
     <a href="{{ $wa1Link }}" target="_blank" rel="noopener" class="fixed right-[22px] bottom-[22px] z-30 flex items-center gap-2.5 rounded-full bg-benya-whatsapp px-5 py-3.5 text-[15px] font-medium text-white shadow-fab hover:bg-benya-whatsapp-dark hover:text-white">

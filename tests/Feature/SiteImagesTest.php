@@ -19,7 +19,7 @@ it('sube, redimensiona y publica una imagen de la landing', function () {
         ->assertSee('Imagen personalizada');
 
     $path = SiteSettings::imagePath('hero');
-    expect($path)->toStartWith('site/hero-')->toEndWith('.jpg');
+    expect($path)->toStartWith('site/hero-')->toEndWith('.webp');
     Storage::disk('public')->assertExists($path);
 
     [$width, $height] = getimagesizefromstring(Storage::disk('public')->get($path));
@@ -38,7 +38,7 @@ it('restaura la imagen original', function () {
 
     Storage::disk('public')->assertMissing($path);
     expect(SiteSettings::imagePath('lipo'))->toBeNull()
-        ->and(SiteSettings::imageUrl('lipo'))->toEndWith('img/lipo.png');
+        ->and(SiteSettings::imageUrl('lipo'))->toEndWith('img/lipo.webp');
 });
 
 it('rechaza archivos que no son imágenes', function () {

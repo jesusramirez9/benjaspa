@@ -20,6 +20,8 @@ class ContactForm extends Component
 
     public string $phone = '';
 
+    public bool $accepts_privacy = false;
+
     public string $email = '';
 
     public string $service = 'Consulta general';

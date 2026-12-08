@@ -24,7 +24,7 @@ class Benefits extends Component
             'profile' => $client->profile,
             'coupons' => $client->coupons->sortBy(fn ($c) => [$c->used_at ? 1 : 0, -$c->id])->values(),
             'giftCards' => $client->giftCards,
-            'shareLink' => WhatsAppLink::share("Te invito a Benya Spa. Usa mi código {$code} en tu primera cita y ambas recibimos una sesión extra. Regístrate aquí: ".route('register', ['ref' => $code])),
+            'shareLink' => WhatsAppLink::share("Te invito a Benja Spa. Usa mi código {$code} en tu primera cita y ambas recibimos una sesión extra. Regístrate aquí: ".route('register', ['ref' => $code])),
         ]);
     }
 }

@@ -48,7 +48,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Clienta con perfil de Club Benya.
+     * Clienta con perfil de Club Benja.
      *
      * @param  array<string, mixed>  $profile
      */

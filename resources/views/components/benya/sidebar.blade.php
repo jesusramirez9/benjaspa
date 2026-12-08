@@ -1,4 +1,4 @@
-@props(['items' => [], 'roleLabel' => 'Club Benya', 'userName' => ''])
+@props(['items' => [], 'roleLabel' => 'Club Benja', 'userName' => ''])
 
 {{-- Escritorio: barra lateral fija de 250px · Móvil: barra superior con menú desplegable --}}
 <aside x-data="{ open: false }" class="sticky top-0 z-30 bg-benya-cocoa text-[#f6e9e4] lg:h-screen">
@@ -20,7 +20,7 @@
                     <span>
                         {{ $item['label'] }}
                         @isset($item['counter'])
-                            <span x-data="{ c: {{ (int) $item['counter'] }} }" x-on:inquiries-changed.window="c = $event.detail.count" x-show="c > 0">(<span x-text="c">{{ $item['counter'] }}</span>)</span>
+                            <span x-data="{ c: {{ (int) $item['counter'] }} }" x-on:{{ $item['event'] ?? 'inquiries-changed' }}.window="c = $event.detail.count" x-show="c > 0">(<span x-text="c">{{ $item['counter'] }}</span>)</span>
                         @endisset
                     </span>
                 </a>

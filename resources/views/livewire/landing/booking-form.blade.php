@@ -11,6 +11,8 @@
         <x-benya.input label="Tu WhatsApp (opcional)" type="tel" wire:model="phone" placeholder="9XX XXX XXX" :error="$errors->first('phone')" />
     </div>
 
+    <x-benya.consent wire:model="accepts_privacy" :error="$errors->first('accepts_privacy')" />
+
     <x-benya.button type="submit" size="lg" class="mt-1.5 w-full" wire:loading.attr="disabled">Enviar solicitud por WhatsApp</x-benya.button>
 
     @if ($waLink)

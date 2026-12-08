@@ -68,8 +68,8 @@ class Appointment extends Model
     {
         $first = Str::before(trim($this->clientName()), ' ');
 
-        return "Hola {$first}, te recordamos tu sesión en Benya Spa el ".Fmt::dateLong($this->date)
-            ." a las {$this->time} ({$this->service->name}). Responde SÍ para confirmar. #BenyaSpaPiensaEnTi";
+        return "Hola {$first}, te recordamos tu sesión en Benja Spa el ".Fmt::dateLong($this->date)
+            ." a las {$this->time} ({$this->service->name}). Responde SÍ para confirmar. #BenjaSpaPiensaEnTi";
     }
 
     public function reminderLink(): string

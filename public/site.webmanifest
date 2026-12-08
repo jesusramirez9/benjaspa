@@ -1,0 +1,13 @@
+{
+    "name": "Benja Spa",
+    "short_name": "Benja Spa",
+    "description": "Estética, belleza y salud",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#fbf4f1",
+    "theme_color": "#a24f59",
+    "icons": [
+        { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+        { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    ]
+}

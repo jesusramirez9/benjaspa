@@ -24,6 +24,7 @@ class StoreBookingRequest extends BenyaFormRequest
             'time' => ['required', Rule::in(config('benya.times'))],
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['nullable', new PeruMobile],
+            'accepts_privacy' => ['accepted'],
         ];
     }
 
@@ -39,6 +40,7 @@ class StoreBookingRequest extends BenyaFormRequest
             'date.after_or_equal' => 'La fecha debe ser hoy o posterior.',
             'time.in' => 'Elige una hora válida.',
             'name.required' => 'Escribe tu nombre.',
+            'accepts_privacy.accepted' => 'Debes aceptar la Política de privacidad.',
         ];
     }
 

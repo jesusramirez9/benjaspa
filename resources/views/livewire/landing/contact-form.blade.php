@@ -8,6 +8,7 @@
             </div>
             <x-benya.select label="Servicio de interés" wire:model="service" :options="array_combine($services, $services)" />
             <x-benya.input label="Mensaje" type="textarea" wire:model="message" />
+            <x-benya.consent wire:model="accepts_privacy" />
 
             @if ($errors->any())
                 <span class="rounded-[10px] bg-benya-err-bg px-[14px] py-2.5 text-[14px] text-benya-err" role="alert">{{ $errors->first() }}</span>

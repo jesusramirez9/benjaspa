@@ -36,8 +36,8 @@
         @if ($selected)
             @php
                 $first = \Illuminate\Support\Str::before($selected->name, ' ');
-                $waReply = WhatsAppLink::to($selected->phone, 'Hola '.$first.', gracias por escribir a Benya Spa. Sobre tu consulta de '.$selected->service_label.': ');
-                $mailReply = 'mailto:'.$selected->email.'?subject='.rawurlencode('Tu consulta en Benya Spa').'&body='.rawurlencode('Hola '.$first.",\n\nGracias por escribirnos. ");
+                $waReply = WhatsAppLink::to($selected->phone, 'Hola '.$first.', gracias por escribir a Benja Spa. Sobre tu consulta de '.$selected->service_label.': ');
+                $mailReply = 'mailto:'.$selected->email.'?subject='.rawurlencode('Tu consulta en Benja Spa').'&body='.rawurlencode('Hola '.$first.",\n\nGracias por escribirnos. ");
             @endphp
             <x-benya.card padding="p-8" class="flex flex-col gap-[18px]">
                 <div class="flex flex-wrap items-start justify-between gap-4">

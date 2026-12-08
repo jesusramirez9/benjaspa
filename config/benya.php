@@ -16,7 +16,7 @@ return [
     | Cupón de bienvenida.
     */
     'welcome_coupon' => [
-        'code' => 'BENYA10',
+        'code' => 'BENJA10',
         'description' => '10% en tu primera cita',
         'value' => 10,
     ],
@@ -57,18 +57,23 @@ return [
     | Imágenes administrables de la landing y su archivo original en public/img.
     */
     'images' => [
-        'hero' => ['label' => 'Portada (hero)', 'default' => 'img/lipo.png'],
-        'carboxi' => ['label' => 'Carboxiterapia', 'default' => 'img/carboxi.png'],
-        'lipo' => ['label' => 'Liporeductor Intensivo', 'default' => 'img/lipo.png'],
-        'pack1' => ['label' => 'Pack Reductor 01', 'default' => 'img/pack1.png'],
-        'pack2' => ['label' => 'Pack Reductor 02', 'default' => 'img/pack2.png'],
-        'pack3' => ['label' => 'Pack Reductor 03', 'default' => 'img/pack3.png'],
-        'pack4' => ['label' => 'Pack Reductor 04', 'default' => 'img/pack4.png'],
-        'facial' => ['label' => 'Facial Glow', 'default' => 'img/facial.png'],
-        'makeup' => ['label' => 'Studio Makeup', 'default' => 'img/makeup.png'],
+        'hero' => ['label' => 'Portada (hero)', 'default' => 'img/lipo.webp'],
+        'carboxi' => ['label' => 'Carboxiterapia', 'default' => 'img/carboxi.webp'],
+        'lipo' => ['label' => 'Liporeductor Intensivo', 'default' => 'img/lipo.webp'],
+        'pack1' => ['label' => 'Pack Reductor 01', 'default' => 'img/pack1.webp'],
+        'pack2' => ['label' => 'Pack Reductor 02', 'default' => 'img/pack2.webp'],
+        'pack3' => ['label' => 'Pack Reductor 03', 'default' => 'img/pack3.webp'],
+        'pack4' => ['label' => 'Pack Reductor 04', 'default' => 'img/pack4.webp'],
+        'facial' => ['label' => 'Facial Glow', 'default' => 'img/facial.webp'],
+        'makeup' => ['label' => 'Studio Makeup', 'default' => 'img/makeup.webp'],
     ],
 
     'image_max_size' => 1600,
+
+    /*
+    | Plazo legal de respuesta del Libro de Reclamaciones (días hábiles).
+    */
+    'complaint_response_days' => 15,
 
     /*
     | Ajustes de contacto por defecto.
@@ -85,6 +90,14 @@ return [
         'show_christmas_promo' => '1',
         'show_makeup' => '1',
         'show_welcome_popup' => '1',
+        // Datos legales: Libro de Reclamaciones y Política de privacidad.
+        'business_name' => '',
+        'ruc' => '',
+        'legal_email' => '',
+        // Redes sociales (URL completa; si están vacías no se muestran).
+        'facebook_url' => '',
+        'instagram_url' => '',
+        'tiktok_url' => '',
     ],
 
     /*

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Intervention\Image\Encoders\JpegEncoder;
+use Intervention\Image\Encoders\WebpEncoder;
 use Intervention\Image\Laravel\Facades\Image;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -34,7 +34,7 @@ class Images extends Component
     }
 
     /**
-     * Al elegir un archivo se valida, se redimensiona (máx. 1600 px) y se publica.
+     * Al elegir un archivo se valida, se redimensiona (máx. 1600 px), se convierte a WebP y se publica.
      */
     public function updatedUploads(mixed $value, string $slot): void
     {
@@ -57,14 +57,14 @@ class Images extends Component
             $max = (int) config('benya.image_max_size', 1600);
             $encoded = Image::decodePath($file->getRealPath())
                 ->scaleDown($max, $max)
-                ->encode(new JpegEncoder(quality: 82));
+                ->encode(new WebpEncoder(quality: 80));
         } catch (Throwable) {
             $this->addError("uploads.$slot", 'No se pudo leer la imagen.');
 
             return;
         }
 
-        $path = 'site/'.$slot.'-'.Str::lower(Str::random(8)).'.jpg';
+        $path = 'site/'.$slot.'-'.Str::lower(Str::random(8)).'.webp';
         Storage::disk('public')->put($path, (string) $encoded);
 
         $this->deleteCustom($slot);

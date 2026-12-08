@@ -41,7 +41,7 @@ it('canjea la sesión de regalo al tener 9 sellos', function () {
         ->and($package->fresh()->used_sessions)->toBe(4)
         ->and((float) $receipt->amount)->toBe(0.0)
         ->and($receipt->payment_method)->toBe(PaymentMethod::Club)
-        ->and($receipt->concept)->toBe('Liporeductor Intensivo · Sesión de regalo Club Benya');
+        ->and($receipt->concept)->toBe('Liporeductor Intensivo · Sesión de regalo Club Benja');
 });
 
 it('descuenta una sesión del paquete activo del tratamiento', function () {

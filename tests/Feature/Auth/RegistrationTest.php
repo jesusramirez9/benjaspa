@@ -10,11 +10,11 @@ beforeEach(fn () => seedCatalog());
 it('muestra el formulario de registro', function () {
     $this->get('/register')
         ->assertOk()
-        ->assertSee('Únete a Club Benya')
+        ->assertSee('Únete a Club Benja')
         ->assertSee('Crear mi cuenta');
 });
 
-it('registra una clienta con perfil, código de referido y cupón BENYA10', function () {
+it('registra una clienta con perfil, código de referido y cupón BENJA10', function () {
     $response = $this->post('/register', [
         'name' => 'Lucía Torres',
         'email' => 'Lucia@Correo.com',
@@ -37,7 +37,7 @@ it('registra una clienta con perfil, código de referido y cupón BENYA10', func
         ->and($profile->referral_code)->toMatch('/^LUCIA-[A-Z0-9]{3}$/');
 
     $coupon = Coupon::query()->where('user_id', $user->id)->sole();
-    expect($coupon->code)->toBe('BENYA10')
+    expect($coupon->code)->toBe('BENJA10')
         ->and($coupon->used_at)->toBeNull();
 });
 

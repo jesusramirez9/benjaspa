@@ -21,6 +21,7 @@ it('guarda la consulta del formulario de contacto', function () {
         ->set('name', 'Lucía Torres')
         ->set('phone', '955 111 222')
         ->set('message', '¿Atienden los domingos?')
+        ->set('accepts_privacy', true)
         ->call('submit')
         ->assertHasNoErrors()
         ->assertSee('Gracias, Lucía. Te responderemos muy pronto.');
@@ -50,6 +51,7 @@ it('crea una cita pendiente al reservar y abre WhatsApp', function () {
         ->set('date', $date)
         ->set('time', '11:00')
         ->set('name', 'Andrea Salas')
+        ->set('accepts_privacy', true)
         ->call('submit')
         ->assertHasNoErrors()
         ->assertSet('waLink', fn (string $link) => str_starts_with($link, 'https://wa.me/51949836018?text=') && str_contains(urldecode($link), 'Tratamiento: Pack Reductor 02'));
@@ -85,9 +87,10 @@ it('guarda el lead del popup y muestra el cupón', function () {
     Livewire::test(WelcomeCouponModal::class)
         ->set('name', 'Carla')
         ->set('phone', '998877665')
+        ->set('accepts_privacy', true)
         ->call('submit')
         ->assertHasNoErrors()
-        ->assertSee('BENYA10');
+        ->assertSee('BENJA10');
 
     expect(Lead::query()->sole()->phone)->toBe('51998877665');
 });
@@ -114,3 +117,16 @@ it('rechaza precios negativos', function () {
         ->call('save')
         ->assertHasErrors(['prices.lipo']);
 });
+
+it('exige aceptar la política de privacidad en los formularios', function (string $component, array $data) {
+    $test = Livewire::test($component);
+    foreach ($data as $key => $value) {
+        $test->set($key, $value);
+    }
+
+    $test->call('submit')->assertHasErrors(['accepts_privacy' => 'accepted']);
+})->with([
+    'consulta' => [ContactForm::class, ['name' => 'Lucía', 'phone' => '955111222', 'message' => 'Hola']],
+    'reserva' => [BookingForm::class, ['name' => 'Andrea', 'date' => today()->addDay()->toDateString()]],
+    'cupón' => [WelcomeCouponModal::class, ['name' => 'Carla', 'phone' => '998877665']],
+]);
